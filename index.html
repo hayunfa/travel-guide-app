@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f2a3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="이탈리아 여행">
+<title>이탈리아 여행</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<header class="top">
+  <h1>이탈리아 여행</h1>
+  <div class="status"><span id="net" class="pill">확인 중</span><span id="ready" class="pill"></span></div>
+  <div id="update" class="update" hidden>새 버전이 있어요 — <button id="update-btn">눌러서 업데이트</button></div>
+</header>
+
+<form id="lock" hidden>🔒 가족 접속 코드<input autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx"><button>열기</button><b></b></form>
+
+<main>
+  <!-- 일정 -->
+  <section id="v-days" class="view">
+    <nav id="daytabs" class="chips"></nav>
+    <div id="day"></div>
+  </section>
+
+  <!-- 지도 -->
+  <section id="v-map" class="view" hidden>
+    <nav id="maptabs" class="chips"></nav>
+    <div id="mapvers" class="seg"></div>
+    <div id="mapregs" class="seg small"></div>
+    <div id="map"></div>
+    <div class="maptools">
+      <button id="locate">📍 내 위치</button>
+      <span class="sub" id="mapnote">로마·피렌체·밀라노 중심은 인터넷 없이도 보입니다</span>
+    </div>
+    <ol id="maplist" class="maplist"></ol>
+  </section>
+
+  <!-- 가이드 -->
+  <section id="v-guide" class="view" hidden>
+    <div id="guide"></div>
+  </section>
+
+  <!-- 환율 -->
+  <section id="v-fx" class="view" hidden>
+    <div class="card fx">
+      <label>유로 (€)<input id="eur" type="number" inputmode="decimal" placeholder="0"></label>
+      <div class="swap">⇅</div>
+      <label>원 (₩)<input id="krw" type="number" inputmode="numeric" placeholder="0"></label>
+      <div class="quick" id="quick"></div>
+      <p id="rateinfo" class="sub"></p>
+      <div class="row">
+        <button id="refresh">🔄 환율 새로 받기</button>
+        <button id="manual">✏️ 환율 직접 입력</button>
+      </div>
+      <p class="sub">카드 결제창에서 원화(KRW)로 결제할지 물으면 <b>유로(EUR)</b>를 고르세요.</p>
+    </div>
+  </section>
+
+  <!-- 비상 -->
+  <section id="v-sos" class="view" hidden>
+    <div id="sos"></div>
+  </section>
+</main>
+
+<div id="box" hidden><button id="box-x" class="xbtn" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button><div class="pic"><img id="box-img" alt=""></div><div id="box-cap"></div></div>
+
+<div id="say" hidden role="dialog" aria-labelledby="say-t"><div class="panel">
+  <div class="sayhead"><div><h3 id="say-t"></h3><p id="say-s"></p></div><button id="say-x" class="xbtn" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
+  <div class="sayplay"><button id="say-p">⏸ 멈춤</button><input id="say-bar" type="range" min="0" max="1000" value="0" aria-label="재생 위치"><span id="say-time"></span></div>
+  <div class="seg saysp"></div>
+  <div id="say-b"></div>
+</div></div>
+
+<nav class="tabbar">
+  <button data-v="days" class="on">📅<span>일정</span></button>
+  <button data-v="map">🗺️<span>지도</span></button>
+  <button data-v="guide">🎧<span>가이드</span></button>
+  <button data-v="fx">💶<span>환율</span></button>
+  <button data-v="sos">🆘<span>비상</span></button>
+</nav>
+
+<script src="vendor/maplibre/maplibre-gl.js"></script>
+<script src="data/precache.js"></script>
+<script src="map/style.js"></script>
+<script src="data/enc.js"></script>
+<script src="lock.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+# Photo credits (Wikimedia Commons)
+
+- img/g_colo_out.jpg: [FeaturedPics](https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg) · CC BY-SA 4.0
+- img/g_colo_arena.jpg: [SRP1998](https://commons.wikimedia.org/wiki/File:Rome_-_Colosseum_hypogeum.jpg) · CC BY 4.0
+- img/g_colo_seat.jpg: [SRP1998](https://commons.wikimedia.org/wiki/File:Rome_-_Colosseum,_interior_overview.jpg) · CC BY 4.0
+- img/g_constantine.jpg: [NikonZ7II](https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_(Rome)_-_South_side,_from_Via_triumphalis.jpg) · CC BY-SA 4.0
+- img/g_titus.jpg: [derivative work: Steerpike (talk) Arc_de_Triumph_copy.jpg: u](https://commons.wikimedia.org/wiki/File:Arch_of_Titus_Menorah.png) · Public domain
+- img/g_palatino.jpg: [Lil Herodotus](https://commons.wikimedia.org/wiki/File:Palatine_Hill_from_across_the_Circus_Maximus_April_2019.jpg) · CC BY-SA 4.0
+- img/g_massenzio.jpg: [Livioandronico2013](https://commons.wikimedia.org/wiki/File:Basilica_of_Maxentius.JPG) · CC BY-SA 4.0
+- img/g_antonino.jpg: [Jebulon](https://commons.wikimedia.org/wiki/File:Divo_Antonino_Diva_Faustina_Temple_Forum_Romanum.jpg) · CC0
+- img/g_vesta.jpg: [Palickap](https://commons.wikimedia.org/wiki/File:Roma,_Tempio_di_Vesta.jpg) · CC BY-SA 4.0
+- img/g_curia.jpg: [Jensens](https://commons.wikimedia.org/wiki/File:Curia_Iulia_front.jpg) · Public domain
+- img/g_severo.jpg: [A. Hunter Wright](https://commons.wikimedia.org/wiki/File:Arch_of_Septimius_Severus_East.jpg) · CC BY-SA 3.0
+- img/g_saturno.jpg: [Marcok - it.wikipedia.org](https://commons.wikimedia.org/wiki/File:Foro_romano_tempio_Saturno_09feb08_01.jpg) · CC BY-SA 3.0
+- img/g_campidoglio.jpg: [Kameister](https://commons.wikimedia.org/wiki/File:Piazza_del_Campidoglio_2015.jpg) · CC BY-SA 4.0
+- img/g_marco.jpg: [Merulana](https://commons.wikimedia.org/wiki/File:Equestrian_statue_of_Marcus_Aurelius_(Rome).jpg) · CC BY-SA 4.0
+- img/g_vittoriano.jpg: [Max_Ryazanov](https://commons.wikimedia.org/wiki/File:Vittoriano_Altare_della_Patria_2013-09-16.jpg) · CC BY-SA 3.0
+- img/g_paolina.jpg: [Antonio Canova](https://commons.wikimedia.org/wiki/File:Paolina_Borghese_(Canova).jpg) · CC BY-SA 4.0
+- img/g_bernini_david.jpg: [Gian Lorenzo Bernini](https://commons.wikimedia.org/wiki/File:Bernini%27s_David_02.jpg) · CC BY-SA 4.0
+- img/g_apollo.jpg: [Architas](https://commons.wikimedia.org/wiki/File:Apollo_and_Daphne_(Bernini)_(cropped).jpg) · CC BY-SA 4.0
+- img/g_proserpina.jpg: [Alvesgaspar](https://commons.wikimedia.org/wiki/File:Rape_of_Prosepina_September_2015-3a.jpg) · CC BY-SA 4.0
+- img/g_enea.jpg: [Gian Lorenzo Bernini](https://commons.wikimedia.org/wiki/File:Gianlorenzo_e_pietro_bernini,_enea,_anchise_e_ascanio,_1618-19,_01.jpg) · CC BY 3.0
+- img/g_caravaggio_david.jpg: [Caravaggio](https://commons.wikimedia.org/wiki/File:David_with_the_Head_of_Goliath-Caravaggio_(1610).jpg) · Public domain
+- img/g_palafrenieri.jpg: [Caravaggio](https://commons.wikimedia.org/wiki/File:Madonna_and_Child_with_St._Anne-Caravaggio_(c._1605-6).jpg) · Public domain
+- img/g_deposizione.jpg: [Raphael](https://commons.wikimedia.org/wiki/File:Raffaello,_pala_baglioni,_deposizione.jpg) · Public domain
+- img/g_tiziano.jpg: [Titian](https://commons.wikimedia.org/wiki/File:Tiziano_-_Amor_Sacro_y_Amor_Profano_(Galer%C3%ADa_Borghese,_Roma,_1514).jpg) · Public domain
+- img/g_angelo.jpg: [Livioandronico2013](https://commons.wikimedia.org/wiki/File:Castel_Sant%27Angelo_at_Night.jpg) · CC BY-SA 4.0
+- img/g_navona.jpg: [This Photo was taken by Wolfgang Moroder. Feel free to use m](https://commons.wikimedia.org/wiki/File:Obelisco_Fontana_dei_Fiumi_Piazza_Navona_Roma.jpg) · CC BY-SA 3.0
+- img/g_pantheon_out.jpg: [NikonZ7II](https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_-_Right_side_and_front.jpg) · CC BY-SA 4.0
+- img/g_pantheon_in.jpg: [Sonse](https://commons.wikimedia.org/wiki/File:Oculus,_Dome,_Pantheon_(45781455414).jpg) · CC BY 2.0
+- img/g_raffaello_tomb.jpg: [Fallaner](https://commons.wikimedia.org/wiki/File:Rome_Pantheon_2020_P07_Raphael%27s_grave.jpg) · CC BY-SA 4.0
+- img/g_trevi.jpg: [NikonZ7II](https://commons.wikimedia.org/wiki/File:Trevi_Fountain_-_Roma.jpg) · CC BY-SA 4.0
+- img/g_spagna.jpg: [Arnaud 25](https://commons.wikimedia.org/wiki/File:Piazza_di_Spagna_(Rome)_0004.jpg) · CC BY-SA 3.0
+- img/g_smn_facade.jpg: [Etienne (Li)](https://commons.wikimedia.org/wiki/File:Firenze_-Santa_Maria_Novella,_facciata-.jpg) · CC BY-SA 3.0
+- img/g_trinita.jpg: [Masaccio](https://commons.wikimedia.org/wiki/File:Masaccio_-_Trinity_-_Santa_Maria_Novella.jpg) · Public domain
+- img/g_duomo_fi.jpg: [Gary Campbell-Hall](https://commons.wikimedia.org/wiki/File:Cattedrale_di_Santa_Maria_del_Fiore_%E2%80%93_Il_Duomo_di_Firenze.jpg) · CC BY 2.0
+- img/g_cupola.jpg: [GiovanniPen](https://commons.wikimedia.org/wiki/File:Cupola_del_Brunelleschi_viewed_from_Oblate.jpg) · CC BY-SA 4.0
+- img/g_giudizio.jpg: [Paolo Villa](https://commons.wikimedia.org/wiki/File:03_2015_Giudizio_Universale-Giorgio_Vasari-Federico_Zuccari-Cupola-Santa_Maria_del_Fiore_(Firenze)_Photo_Paolo_Villa_FOTO9273bis.JPG) · CC BY-SA 4.0
+- img/g_battistero.jpg: [Sailko](https://commons.wikimedia.org/wiki/File:Lorenzo_ghiberti,_porta_del_paradiso,_1425-52,_00.JPG) · CC BY 3.0
+- img/g_campanile.jpg: [Thermos](https://commons.wikimedia.org/wiki/File:CampanileGiotto-01.jpg) · CC BY-SA 2.5
+- img/g_signoria.jpg: [Francesco Bini](https://commons.wikimedia.org/wiki/File:Piazza_della_signoria,_palazzo_vecchio,_veduta_01.jpg) · CC BY-SA 4.0
+- img/g_perseo.jpg: [Jebulon](https://commons.wikimedia.org/wiki/File:Perseus_Medusa_Cellini_Lanzi_Florence.jpg) · CC0
+- img/g_sabina.jpg: [No machine-readable author provided. Thermos assumed (based ](https://commons.wikimedia.org/wiki/File:Giambologna_sabine.jpg) · CC BY-SA 2.5
+- img/g_giotto.jpg: [Giotto](https://commons.wikimedia.org/wiki/File:Giotto,_1267_Around-1337_-_Maest%C3%A0_-_Google_Art_Project.jpg) · Public domain
+- img/g_urbino.jpg: [Alvesgaspar](https://commons.wikimedia.org/wiki/File:Piero_della_Francesca_Ufizi_Florence_November_2022-1.jpg) · CC BY-SA 4.0
+- img/g_primavera.jpg: [Sandro Botticelli](https://commons.wikimedia.org/wiki/File:Botticelli-primavera.jpg) · Public domain
+- img/g_venere.jpg: [Sandro Botticelli](https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg) · Public domain
+- img/g_annunciazione.jpg: [Leonardo da Vinci](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Annunciazione_-_Google_Art_Project.jpg) · Public domain
+- img/g_doni.jpg: [Michelangelo](https://commons.wikimedia.org/wiki/File:Tondo_Doni_2015.png) · Public domain
+- img/g_cardellino.jpg: [Raphael](https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_-_Madonna_del_Cardellino_-_Google_Art_Project.jpg) · Public domain
+- img/g_venere_urbino.jpg: [Titian](https://commons.wikimedia.org/wiki/File:Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg) · Public domain
+- img/g_bacco.jpg: [Caravaggio](https://commons.wikimedia.org/wiki/File:Bacchus_by_Caravaggio_1.jpg) · Public domain
+- img/g_medusa.jpg: [Caravaggio](https://commons.wikimedia.org/wiki/File:Caravaggio_-_Medusa_-_Google_Art_Project.jpg) · Public domain
+- img/g_vecchio.jpg: [Ingo Mehling](https://commons.wikimedia.org/wiki/File:Ponte_Vecchio_from_Ponte_alle_Grazie.jpg) · CC BY-SA 4.0
+- img/g_david.jpg: [Livioandronico2013](https://commons.wikimedia.org/wiki/File:Michelangelo%27s_David_2015.jpg) · CC BY-SA 4.0
+- img/g_matthew.jpg: [Jörg Bittner Unna](https://commons.wikimedia.org/wiki/File:%27St_Matthew%27_by_Michelangelo_-_JBU_01.jpg) · CC BY-SA 3.0
+- img/g_sabina_gesso.jpg: [Andy Montgomery](https://commons.wikimedia.org/wiki/File:Giambologna,_Rape_of_the_Sabine_Women,_Galleria_dell%E2%80%99_Accademia,_Florence,_Italy.jpg) · CC BY-SA 2.0
+- img/g_sforza.jpg: [Jakub Hałun](https://commons.wikimedia.org/wiki/File:20110725_Castello_Sforzesco_Milan_5557.jpg) · CC BY-SA 4.0
+- img/g_cenacolo.jpg: [Leonardo da Vinci](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_The_Last_Supper_high_res.jpg) · Public domain
+- img/g_cenacolo_people.jpg: [Leonardo da Vinci](https://commons.wikimedia.org/wiki/File:The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg) · Public domain
+- img/g_cenacolo_restauro.jpg: [Giacomo Brogi](https://commons.wikimedia.org/wiki/File:Fotografi_p%C3%A5_m%C3%A5lning_-_Hallwylska_museet_-_107342.tif) · Public domain
+- img/g_montorfano.jpg: [This Photo was taken by Wolfgang Moroder. Feel free to use m](https://commons.wikimedia.org/wiki/File:Donato_Montorfano_Crocifissione_di_Santa_Maria_delle_Grazie_Milano.jpg) · CC BY-SA 3.0
+- img/g_duomo_mi.jpg: [Jiuguang Wang](https://commons.wikimedia.org/wiki/File:Milan_Cathedral_from_Piazza_del_Duomo.jpg) · CC BY-SA 3.0
+- img/g_terrazze.jpg: [Daniel Case](https://commons.wikimedia.org/wiki/File:View_west_along_Duomo_roof,_Milan.jpg) · CC BY-SA 3.0
+- img/g_madonnina.jpg: [Ibex73](https://commons.wikimedia.org/wiki/File:La_Madonnina_(Milano),_2022_(10).jpg) · CC BY-SA 4.0
+- img/g_duomo_mi_in.jpg: [미상](https://commons.wikimedia.org/wiki/File:Milano_duomo_interno_navata.jpg) · CC BY-SA 3.0
+- img/g_bartolomeo.jpg: [Gary Ullah from UK](https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_(27713063501).jpg) · CC BY 2.0
+- img/g_galleria_mi.jpg: [C messier](https://commons.wikimedia.org/wiki/File:Galleria_Vittorio_Emanuele_II_2382.jpg) · CC BY-SA 4.0
+- img/w_fco.jpg: [CAPTAIN RAJU](https://commons.wikimedia.org/wiki/File:Terminal_3_Map_in_Fiumicino_Airport.02.jpg) · CC BY-SA 4.0
+- img/w_nazionale.jpg: [Luca Aless](https://commons.wikimedia.org/wiki/File:Roma_-_Via_Nazionale.JPG) · CC BY-SA 3.0
+- img/w_colosseo_m.jpg: [Wilfredo Rodríguez (Wilfredor)](https://commons.wikimedia.org/wiki/File:Metropolitana_di_Roma_linea_B_-_Colosseo,_Rome.jpg) · CC0
+- img/w_valadier.jpg: [Deb Nystrom from Ann Arbor, Michigan, USA](https://commons.wikimedia.org/wiki/File:Colosseum_(45696033834).jpg) · CC BY 2.0
+- img/w_constarch.jpg: [Livioandronico2013](https://commons.wikimedia.org/wiki/File:Colosseum_and_Arch_of_Constantine_seen_from_Palatine.jpg) · CC BY-SA 4.0
+- img/w_titus.jpg: [lienyuan lee](https://commons.wikimedia.org/wiki/File:Via_Sacra_%E8%81%96%E9%81%93_-_panoramio.jpg) · CC BY 3.0
+- img/w_farnese.jpg: [Jean-Pol GRANDMONT](https://commons.wikimedia.org/wiki/File:0_Forum_Romain_-_Colis%C3%A9e_(2).JPG) · CC BY 4.0
+- img/w_curia.jpg: [Sonse](https://commons.wikimedia.org/wiki/File:Curia_Julia,_Roman_Forum_(46346859172).jpg) · CC BY 2.0
+- img/w_campi.jpg: [Kameister](https://commons.wikimedia.org/wiki/File:Piazza_del_Campidoglio_2015.jpg) · CC BY-SA 4.0
+- img/w_venezia.jpg: [Paolo Costa Baldi](https://commons.wikimedia.org/wiki/File:Piazza_Venezia_-_Il_Vittoriano_(cropped).jpg) · CC BY-SA 3.0
+- img/w_monti.jpg: [Lalupa](https://commons.wikimedia.org/wiki/File:P_za_Madonna_dei_Monti,_via_dei_serpenti_e_via_Baccina_P1080717.JPG) · CC BY-SA 4.0
+- img/w_repubblica.jpg: [CAPTAIN RAJU](https://commons.wikimedia.org/wiki/File:Repubblica_Metro_A_Station_in_2021.01.jpg) · CC BY-SA 4.0
+- img/w_ottaviano.jpg: [Chabe01](https://commons.wikimedia.org/wiki/File:Station_M%C3%A9tro_Ligne_A_Ottaviano_San_Pietro_-_Rome_(IT62)_-_2021-08-29_-_1.jpg) · CC BY-SA 4.0
+- img/w_vatmus.jpg: [HombreDHojalata](https://commons.wikimedia.org/wiki/File:Ingresso_ai_Musei_Vaticani,_2004.jpg) · CC BY-SA 3.0
+- img/w_sanpietro.jpg: [Diliff](https://commons.wikimedia.org/wiki/File:St_Peter%27s_Square,_Vatican_City_-_April_2007.jpg) · CC BY-SA 3.0
+- img/w_angelo.jpg: [Livioandronico2013](https://commons.wikimedia.org/wiki/File:Castel_Sant%27Angelo_at_Night.jpg) · CC BY-SA 4.0
+- img/w_navona.jpg: [Myrabella](https://commons.wikimedia.org/wiki/File:Piazza_Navona_1.jpg) · CC BY-SA 3.0
+- img/w_pantheon.jpg: [NikonZ7II](https://commons.wikimedia.org/wiki/File:Pantheon_(Rome)_-_Right_side_and_front.jpg) · CC BY-SA 4.0
+- img/w_trevi.jpg: [Wilfredo Rodríguez (Wilfredor)](https://commons.wikimedia.org/wiki/File:Fontaine_Trevi_-_Rome.jpg) · CC0
+- img/w_spagna.jpg: [Mstyslav Chernov](https://commons.wikimedia.org/wiki/File:The_Spanish_Steps,_as_seen_from_the_Fontana_della_Barcaccia_in_the_Piazza_di_Spagna,_Sallustiano_obelisk_against_background_of_the_Church_of_the_Santissima_Trinit%C3%A0_dei_Monti._Rome,_Italy.jpg) · CC BY-SA 3.0
+- img/w_borghese.jpg: [미상](https://commons.wikimedia.org/wiki/File:Galleria_Borghese.jpg) · CC BY-SA 3.0
+- img/w_termini.jpg: [Hide1228](https://commons.wikimedia.org/wiki/File:Roma_termini_01.jpg) · CC BY-SA 4.0
+- img/w_italo.jpg: [Rob Dammers](https://commons.wikimedia.org/wiki/File:Rome_Termini_NTV_Italo_(46607479884).jpg) · CC BY 2.0
+- img/w_smn_station.jpg: [Sailko](https://commons.wikimedia.org/wiki/File:Stazione_di_santa_maria_novella_vista_dal_convento_di_santa_maria_novella.jpg) · CC BY 3.0
+- img/w_smnsq.jpg: [Txllxt TxllxT](https://commons.wikimedia.org/wiki/File:Firenze_-_Florence_-_Piazza_Santa_Maria_Novella_-_Basilica_di_Santa_Maria_Novella_-_Fa%C3%A7ade_1470_by_Leon_Battista_Alberti.jpg) · CC BY-SA 4.0
+- img/w_mercato.jpg: [Sailko](https://commons.wikimedia.org/wiki/File:Mercato_centrale_di_san_lorenzo_02.jpg) · CC BY 3.0
+- img/w_cupolain.jpg: [sailko](https://commons.wikimedia.org/wiki/File:Porta_della_mandorla_02.JPG) · CC BY-SA 3.0
+- img/w_duomofi.jpg: [William J Sisti from Morristown, NJ, USA](https://commons.wikimedia.org/wiki/File:Piazza_del_Duomo,_Firenze_(4050955191).jpg) · CC BY-SA 2.0
+- img/w_signoria.jpg: [Francesco Bini](https://commons.wikimedia.org/wiki/File:Piazza_della_signoria,_palazzo_vecchio,_veduta_01.jpg) · CC BY-SA 4.0
+- img/w_uffizi.jpg: [The original uploader was Samulili at Wikimedia Commons.](https://commons.wikimedia.org/wiki/File:Galleria_degli_Uffizi--w.jpg) · CC BY-SA 1.0
+- img/w_vecchio.jpg: [Jebulon](https://commons.wikimedia.org/wiki/File:Ponte_Vecchio_Arno_Florence.jpg) · CC0
+- img/w_michel.jpg: [Dllu](https://commons.wikimedia.org/wiki/File:Florence_Cathedral_seen_from_Piazzale_Michelangelo_night_dllu.jpg) · CC BY-SA 4.0
+- img/w_accad.jpg: [sailko](https://commons.wikimedia.org/wiki/File:Galleria_dell%27accademia,_firenze_ingresso.JPG) · CC BY 2.5
+- img/w_farmacia.jpg: [Francesco Bini](https://commons.wikimedia.org/wiki/File:Via_della_scala_16,_farmacia_di_santa_maria_novella,_01.jpg) · CC BY-SA 4.0
+- img/w_milcen.jpg: [Leonhard Lenz](https://commons.wikimedia.org/wiki/File:Milano_Centrale_2022-09-28_03.jpg) · CC0
+- img/w_centrale_m.jpg: [Chabe01](https://commons.wikimedia.org/wiki/File:Station_Centrale_FS_M%C3%A9tro_Milan_Ligne_3_-_Milan_(IT25)_-_2022-09-02_-_3.jpg) · CC BY-SA 4.0
+- img/w_cadorna.jpg: [Paolobon140](https://commons.wikimedia.org/wiki/File:Piazzale_Luigi_Cadorna_con_la_stazione_delle_Ferrovie_Nord_di_Milano.jpg) · CC BY-SA 4.0
+- img/w_castello.jpg: [Terragio67](https://commons.wikimedia.org/wiki/File:Milano_-_Torre_del_Filarete_-_2024-09-02_21-41-46_001.jpg) · CC BY-SA 4.0
+- img/w_grazie.jpg: [Latinboy](https://commons.wikimedia.org/wiki/File:Santa_Maria_delle_Grazie_Milano_07-08-2007.JPG) · CC BY-SA 3.0
+- img/w_duomomi.jpg: [Luca Aless](https://commons.wikimedia.org/wiki/File:Milano_-_Piazza_Duomo_01.JPG) · CC BY-SA 4.0
+- img/w_galleria.jpg: [Liridon](https://commons.wikimedia.org/wiki/File:Milano_-_Galleria_Vittorio_Emanuele_II_-_2023-09-15_17-54-50_001.jpg) · CC BY-SA 4.0
+- img/w_mxpexp.jpg: [Kevin.B](https://commons.wikimedia.org/wiki/File:Malpensa_Express,_Milano_Centrale_(2021).jpg) · CC BY-SA 4.0
+- img/w_mxp.jpg: [Trg](https://commons.wikimedia.org/wiki/File:Milano_malpensa_terminal_1.JPG) · CC BY-SA 3.0
+- img/g_prisoners.jpg: [AnonymousUnknown author / Jörg Bittner Unna](https://commons.wikimedia.org/wiki/File:%27Atlas_Slave%27_by_Michelangelo_-_JBU_01.jpg) · Public domain / CC BY-SA 3.0
