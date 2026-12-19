@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0f2a3a">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="이탈리아 여행">
 <title>이탈리아 여행</title>
@@ -15,10 +15,18 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="locked">
+<div id="intro"><div><b>이탈리아 여행</b><span>Roma · Firenze · Milano</span></div></div>
+<script>
+(function () { // 앱을 켤 때 한 번만 보이는 첫 화면 (업데이트로 새로 고칠 때는 건너뜀)
+  var el = document.getElementById("intro"), t; try { t = localStorage.getItem("it27.title"); if (t) el.querySelector("b").textContent = JSON.parse(t); if (sessionStorage.getItem("it27.intro")) return el.remove(); sessionStorage.setItem("it27.intro", "1"); } catch (e) {}
+  function off() { el.classList.add("off"); setTimeout(function () { el.remove(); }, 650); }
+  setTimeout(off, 2000); el.addEventListener("click", off);
+})();
+</script>
 <header class="top">
   <h1>이탈리아 여행</h1>
-  <div class="status"><span id="net" class="pill">확인 중</span><span id="ready" class="pill"></span></div>
-  <div id="update" class="update" hidden>새 버전이 있어요 — <button id="update-btn">눌러서 업데이트</button></div>
+  <div class="status"><span id="net" class="pill">확인 중</span><span id="ready" class="pill"></span><button id="upd" class="pill">🔄 업데이트 확인</button><span id="built" class="built"></span></div>
+  <div id="update" class="update" hidden>✨ 새 버전이 준비됐어요 <button id="update-btn">지금 적용</button></div>
 </header>
 
 <form id="lock" hidden>🔒 가족 접속 코드<input autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx"><button>열기</button><b></b></form>
@@ -45,7 +53,15 @@
 
   <!-- 가이드 -->
   <section id="v-guide" class="view" hidden>
+    <nav id="guidetabs" class="chips"></nav>
     <div id="guide"></div>
+  </section>
+
+  <!-- 현금 가계부 -->
+  <section id="v-cash" class="view" hidden>
+    <nav id="cashtabs" class="chips"></nav>
+    <p class="sub">3명 합계 · 유로(€). 쓴 금액은 이 휴대폰에만 저장됩니다. 한 사람이 맡아서 적으면 편해요.</p>
+    <div id="cash"></div>
   </section>
 
   <!-- 환율 -->
@@ -83,6 +99,7 @@
   <button data-v="days" class="on">📅<span>일정</span></button>
   <button data-v="map">🗺️<span>지도</span></button>
   <button data-v="guide">🎧<span>가이드</span></button>
+  <button data-v="cash">👛<span>가계부</span></button>
   <button data-v="fx">💶<span>환율</span></button>
   <button data-v="sos">🆘<span>비상</span></button>
 </nav>

@@ -109,4 +109,35 @@
 - img/w_galleria.jpg: [Liridon](https://commons.wikimedia.org/wiki/File:Milano_-_Galleria_Vittorio_Emanuele_II_-_2023-09-15_17-54-50_001.jpg) · CC BY-SA 4.0
 - img/w_mxpexp.jpg: [Kevin.B](https://commons.wikimedia.org/wiki/File:Malpensa_Express,_Milano_Centrale_(2021).jpg) · CC BY-SA 4.0
 - img/w_mxp.jpg: [Trg](https://commons.wikimedia.org/wiki/File:Milano_malpensa_terminal_1.JPG) · CC BY-SA 3.0
+- img/g_cimabue.jpg: [Cimabue](https://commons.wikimedia.org/wiki/File:Cimabue_-_Maest%C3%A0_di_Santa_Trinita_-_Google_Art_Project.jpg) · Public domain
+- img/g_martini.jpg: [Gleb Simonov](https://commons.wikimedia.org/wiki/File:Simone_Martini_%E2%80%94_Annunciation_with_St._Margaret_and_St._Ansanus.jpg) · CC0
+- img/g_gentile.jpg: [Gentile da Fabriano](https://commons.wikimedia.org/wiki/File:Gentile_da_Fabriano_-_Adorazione_dei_Magi_-_Google_Art_ProjectFXD.jpg) · Public domain
+- img/g_lippi.jpg: [Filippo Lippi](https://commons.wikimedia.org/wiki/File:Madonna_and_Child_with_two_Angels_(by_Filippo_Lippi)_%E2%80%93_Galleria_degli_Uffizi,_Florence.jpg) · Public domain
+- img/g_botticelli_magi.jpg: [Sandro Botticelli](https://commons.wikimedia.org/wiki/File:Botticelli_-_Adoration_of_the_Magi_(Zanobi_Altar)_-_Uffizi.jpg) · Public domain
+- img/g_portinari.jpg: [Hugo van der Goes](https://commons.wikimedia.org/wiki/File:Hugo_van_der_Goes_-_Portinari_Triptych_(c._1477).jpg) · Public domain
+- img/g_battesimo.jpg: [Andrea del Verrocchio / Leonardo da Vinci](https://commons.wikimedia.org/wiki/File:The_Baptism_of_Christ_(Verrocchio_and_Leonardo).jpg) · CC BY-SA 4.0
+- img/g_leonardo_magi.jpg: [Justin Benttinen](https://commons.wikimedia.org/wiki/File:Adoration_of_the_Magi_(Leonardo).jpg) · CC BY-SA 4.0
+- img/g_tribuna.jpg: [Marta De Bortoli1991](https://commons.wikimedia.org/wiki/File:Tribuna_uffizi.jpg) · CC BY-SA 4.0
+- img/g_leone.jpg: [Raphael](https://commons.wikimedia.org/wiki/File:Portrait_of_Pope_Leo_X_(Raphael)_-_brightened.jpg) · Public domain
+- img/g_collo_lungo.jpg: [Parmigianino](https://commons.wikimedia.org/wiki/File:Parmigianino_-_Madonna_and_Child_with_Angels,_known_as_the_Madonna_with_the_Long_Neck.jpg) · Public domain
+- img/g_eleonora.jpg: [Bronzino](https://commons.wikimedia.org/wiki/File:Bronzino_-_Eleonora_di_Toledo_col_figlio_Giovanni_-_Google_Art_Project.jpg) · Public domain
+- img/g_isacco.jpg: [Caravaggio](https://commons.wikimedia.org/wiki/File:Sacrifice_of_Isaac-Caravaggio_(Uffizi).jpg) · Public domain
+- img/g_giuditta.jpg: [Artemisia Gentileschi](https://commons.wikimedia.org/wiki/File:Judit_decapitando_a_Holofernes,_por_Artemisia_Gentileschi.jpg) · Public domain
+- img/g_gladiatori.jpg: [Unknown authorUnknown author](https://commons.wikimedia.org/wiki/File:Retiarius_vs_secutor_from_Borghese_mosaic.jpg) · Public domain
+- img/g_canestra.jpg: [Caravaggio](https://commons.wikimedia.org/wiki/File:Boy_with_a_Basket_of_Fruit_by_Caravaggio.jpg) · Public domain
+- img/g_bacchino.jpg: [Caravaggio](https://commons.wikimedia.org/wiki/File:Young_Sick_Bacchus-Caravaggio_(1593).jpg) · Public domain
+- img/g_girolamo.jpg: [Caravaggio](https://commons.wikimedia.org/wiki/File:Saint_Jerome_Writing-Caravaggio_(1605-6).jpg) · Public domain
+- img/g_unicorno.jpg: [Raphael](https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_-_Lady_with_unicorn.jpg) · Public domain
+- img/g_danae.jpg: [Antonio da Correggio](https://commons.wikimedia.org/wiki/File:Correggio_008.jpg) · Public domain
+- img/g_diana.jpg: [Domenichino](https://commons.wikimedia.org/wiki/File:Domenichino_-_Diana_and_her_Nymphs_-_WGA06390.jpg) · Public domain
+- img/g_tornabuoni.jpg: [Karatecoop](https://commons.wikimedia.org/wiki/File:Domenico_Ghirlandaio_und_Werkstatt,_Tornabuoni-Kapelle,_1486%E2%80%931490,_Freskenzyklus,_Santa_Maria_Novella,_Florenz.jpg) · CC BY-SA 4.0
+- img/g_uccello.jpg: [Francesco Bini](https://commons.wikimedia.org/wiki/File:Paolo_uccello,_battaglia_di_s._romano,_1436-40_ca._01.jpg) · CC BY-SA 4.0
+- img/g_strumenti.jpg: [Francesco Bini](https://commons.wikimedia.org/wiki/File:Bartolomeo_cristofori,_clavicembalo_d%27ebano,_ante_1700.jpg) · CC BY-SA 4.0
+- img/g_gipsoteca.jpg: [S.e.witcher](https://commons.wikimedia.org/wiki/File:Busts_displayed_at_Galleria_dell%E2%80%99Accademia_di_Firenze.jpg) · CC0
+- img/g_asse.jpg: [Castello Sforzesco](https://commons.wikimedia.org/wiki/File:6.2_1980-1990_Saporetti_angolo_sud.jpg) · CC BY-SA 4.0
+- img/g_rondanini.jpg: [G.dallorto](https://commons.wikimedia.org/wiki/File:Milano_-_Castello_sforzesco_-_Michelangelo,_Piet%C3%A0_Rondanini_by_Michelangelo_(1564)_-_Foto_Giovanni_Dall%27Orto,_6-jan-2006_-_03.jpg) · Attribution
+- img/g_crocifisso.jpg: [RightLeft Medieval art](https://commons.wikimedia.org/wiki/File:Arkyves_156._Giotto,_Crucifixion._Florence,_Santa_Maria_Novella._Author%E2%80%99s_photograph.jpg) · CC BY-SA 4.0
+- img/g_verita.jpg: [Fabrizio Garrisi](https://commons.wikimedia.org/wiki/File:50-_Gian_Lorenzo_Bernini,_La_Verit%C3%A0_svelata_dal_Tempo,_1645-52_-FG01.jpg) · CC BY-SA 4.0
+- img/g_capra.jpg: [Daderot](https://commons.wikimedia.org/wiki/File:The_Goat_Amalthea_with_the_Infant_Jupiter_and_a_Faun,_by_Gian_Lorenzo_Bernini,_1609-1615,_marble_-_Galleria_Borghese_-_Rome,_Italy_-_DSC04644.jpg) · Public domain
+- img/g_scipione.jpg: [Sailko](https://commons.wikimedia.org/wiki/File:Gianlorenzo_bernini,_busto_del_cardinale_scipione_borghese_II,_1632_(galleria_borghese)_01.jpg) · CC BY 3.0
 - img/g_prisoners.jpg: [AnonymousUnknown author / Jörg Bittner Unna](https://commons.wikimedia.org/wiki/File:%27Atlas_Slave%27_by_Michelangelo_-_JBU_01.jpg) · Public domain / CC BY-SA 3.0

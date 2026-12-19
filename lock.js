@@ -11,6 +11,7 @@
     try { localStorage.setItem(KEY, code); } catch (e) {}
     const run = (f) => { const s = document.createElement("script"); f(s); document.body.appendChild(s); };
     run((s) => { s.textContent = js; });
+    try { localStorage.setItem("it27.title", JSON.stringify(window.TRIP_TITLE)); } catch (e) {}
     document.title = document.querySelector("h1").textContent = window.TRIP_TITLE;
     document.getElementById("lock").remove(); document.body.classList.remove("locked");
     run((s) => { s.src = "app.js"; });

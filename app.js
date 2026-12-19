@@ -8,24 +8,28 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   // ---------------- 탭 전환 ----------------
-  const views = ["days", "map", "guide", "fx", "sos"];
+  const views = ["days", "map", "guide", "cash", "fx", "sos"];
   function show(v) {
     views.forEach((x) => { $("#v-" + x).hidden = x !== v; });
     document.querySelectorAll(".tabbar button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
     store.set("view", v);
     if (v === "map") initMap();
     window.scrollTo(0, 0);
+    if (v === "cash") cashJump(store.get("cday", ""));
   }
   document.querySelectorAll(".tabbar button").forEach((b) => b.addEventListener("click", () => show(b.dataset.v)));
 
   // ---------------- 일정 ----------------
   const DAYS = window.TRIP_DAYS || [];
   const DATES = DAYS.map((d) => (/(\d+\/\d+)/.exec(d.label) || [])[1]);   // "월/일"
-  function defaultDay() {
-    const t = new Date(), iso = (t.getMonth() + 1) + "/" + t.getDate();
-    const i = DATES.indexOf(iso);
-    return i >= 0 ? DAYS[i].id : store.get("day", DAYS[0].id);
-  }
+  function todayId() { const t = new Date(), i = DATES.indexOf((t.getMonth() + 1) + "/" + t.getDate()); return i >= 0 ? DAYS[i].id : null; }
+  // 여행 날짜가 되면 일정·지도·가이드·가계부 탭을 모두 그날로 맞춘다 (그 뒤 직접 고른 탭은 그대로 둠)
+  let lastToday = null;
+  function syncToday() { const t = todayId(); if (!t || t === lastToday) return false; lastToday = t; ["day", "mapday", "gday", "cday"].forEach((k) => store.set(k, t)); return true; }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return; checkUpdate(false);
+    if (say.hidden && box.hidden && syncToday()) { renderDay(store.get("day")); if (map) renderMapDay(store.get("mapday")); renderGuide(); if (!$("#v-cash").hidden) cashJump(store.get("cday")); }
+  });
   function chipLabel(d) { return d.label.replace(/^DAY \d+ · /, ""); }
   function renderDayTabs(target, cur, onPick, list = DAYS) {
     target.innerHTML = list.map((d) => `<button data-id="${d.id}" class="${d.id === cur ? "on" : ""}">${esc(chipLabel(d))}</button>`).join("");
@@ -128,7 +132,7 @@
     map.fitBounds(b, { padding: { top: 46, bottom: 34, left: 40, right: 48 }, maxZoom: 16, duration: 0 });
   }
   function renderMapDay(id) {
-    if (!PL[id]) id = "day1";
+    if (!PL[id]) id = DAYS.findIndex((d) => d.id === id) > 5 ? "day6" : "day1";
     store.set("mapday", id);
     renderDayTabs($("#maptabs"), id, renderMapDay, DAYS.filter((d) => PL[d.id]));
     const P = PL[id], key = (P.opt ? "mapopt." : "ver.") + id; let vi = store.get(key, 0); if (!P.versions[vi]) vi = 0;
@@ -184,9 +188,11 @@
     $(".saysp").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { speed = +b.dataset.s; store.set("speed", speed); renderSpeeds(); au.playbackRate = au.defaultPlaybackRate = speed; }));
   }
   function renderGuide() {
-    const open = store.get("gopen", ""); let day = "", h = "";
-    G.forEach((m) => {
-      const d = m.day.slice(0, 7); if (d !== day) { day = d; h += `<h2 class="gday">${esc(d)}</h2>`; }
+    const of = (d) => G.filter((m) => m.day.startsWith(chipLabel(d))), days = DAYS.filter((d) => of(d).length);
+    let cur = store.get("gday", ""), i = DAYS.findIndex((d) => d.id === cur); if (!days.some((d) => d.id === cur)) cur = (i > 0 ? days[days.length - 1] : days[0]).id;
+    renderDayTabs($("#guidetabs"), cur, (id) => { store.set("gday", id); renderGuide(); window.scrollTo(0, 0); }, days);
+    const list = of(DAYS.find((d) => d.id === cur)), open = list.length === 1 ? list[0].id : store.get("gopen", ""); let h = "";
+    list.forEach((m) => {
       const total = m.items.reduce((a, i) => a + (i.sec || 0), 0);
       h += `<details class="card gsec" data-id="${m.id}" ${m.id === open ? "open" : ""}><summary><b>${esc(m.name)}</b><span class="sub">${esc(m.day.slice(7).trim())} · ${m.items.length}개 · ${Math.round(total / 60)}분</span></summary><p>${esc(m.intro)}</p>` +
         m.items.map((it, i) => `<button class="shot" data-g="${it.id}" aria-label="${esc(it.title)} 듣기"><img loading="lazy" src="${it.img}" alt=""><span class="hear">▶ 듣기</span><span class="cap">${i + 1}. ${esc(it.title)}</span></button>`).join("") + `</details>`;
@@ -202,6 +208,7 @@
   let fx = store.get("fx", FALLBACK);
   const fmt = (n, d = 0) => n.toLocaleString("ko-KR", { maximumFractionDigits: d });
   function fxInfo() {
+    if ($(".total")) cashSum();
     $("#rateinfo").innerHTML = `1€ = <b>${fmt(fx.rate, 2)}원</b> · ${esc(fx.source)} · ${esc(fx.date)}` + (navigator.onLine ? "" : " · <b>오프라인: 마지막 저장 환율</b>");
   }
   function fromEur() { const v = parseFloat($("#eur").value); $("#krw").value = isNaN(v) ? "" : Math.round(v * fx.rate); }
@@ -229,6 +236,51 @@
     fxInfo(); if (navigator.onLine) fetchRate(false);
   }
 
+  // ---------------- 현금 가계부 ----------------
+  const CASH = window.TRIP_CASH || {}, cash = Object.assign({ prep: [{ n: "한국에서 환전", a: "" }], e: {}, a: {}, x: {} }, store.get("cash", {}));
+  const num = (v) => { const n = parseFloat(String(v == null ? "" : v).replace(/\s/g, "").replace(",", ".")); return isNaN(n) ? 0 : n; };
+  const eur = (n) => "€" + (Math.round(n * 100) / 100).toLocaleString("ko-KR", { maximumFractionDigits: 2 }), won = (n) => fmt(Math.round(n * fx.rate)) + "원";
+  const cashDays = () => DAYS.filter((d) => CASH[d.id]);
+  const expOf = (d, r) => { const k = d + "." + r.id; return k in cash.e ? num(cash.e[k]) : r.e; };
+  const sumE = (d) => CASH[d].reduce((s, r) => s + expOf(d, r), 0), sumA = (d) => CASH[d].reduce((s, r) => s + num(cash.a[d + "." + r.id]), 0) + (cash.x[d] || []).reduce((s, r) => s + num(r.a), 0);
+  const inp = (k, v, ph, l) => `<input type="text" inputmode="decimal" autocomplete="off" data-k="${k}" value="${esc(v == null ? "" : v)}" placeholder="${ph}" aria-label="${esc(l)}">`;
+  const XB = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>`;
+  function renderCash() {
+    let h = cashDays().map((d) => `<div class="card cashday" id="c-${d.id}"><h3>${esc(d.label)}</h3><table><thead><tr><th>내역</th><th>예상 €</th><th>실제 €</th></tr></thead><tbody>` +
+      CASH[d.id].map((r) => { const k = d.id + "." + r.id; return `<tr><td>${esc(r.n)}${r.m ? `<small>${esc(r.m)}</small>` : ""}</td><td>${inp("e." + k, k in cash.e ? cash.e[k] : r.e || "", "0", r.n + " 예상 금액")}</td><td>${inp("a." + k, cash.a[k], "–", r.n + " 실제 금액")}</td></tr>`; }).join("") +
+      (cash.x[d.id] || []).map((r, i) => `<tr class="x"><td colspan="2"><div><button class="del" data-del="${d.id}.${i}" aria-label="이 줄 지우기">${XB}</button><input type="text" data-k="xn.${d.id}.${i}" value="${esc(r.n)}" placeholder="내역 입력" aria-label="내역"></div></td><td>${inp(`xa.${d.id}.${i}`, r.a, "–", "금액")}</td></tr>`).join("") +
+      `</tbody><tfoot><tr><td>합계</td><td data-s="e.${d.id}"></td><td data-s="a.${d.id}"></td></tr></tfoot></table><button class="addrow" data-add="${d.id}">＋ 줄 추가</button></div>`).join("");
+    h += `<div class="card cashday"><h3>💶 준비한 현금</h3><table><tbody>` + cash.prep.map((r, i) => `<tr class="x"><td><div>${i ? `<button class="del" data-del="prep.${i}" aria-label="이 줄 지우기">${XB}</button>` : ""}<input type="text" data-k="pn.${i}" value="${esc(r.n)}" placeholder="예: 현지 ATM 인출" aria-label="준비 내역"></div></td><td>${inp("pa." + i, r.a, "–", "준비한 금액")}</td></tr>`).join("") + `</tbody></table><button class="addrow" data-add="prep">＋ 줄 추가 (ATM 인출 등)</button></div>`;
+    h += `<div class="card total"><h3>전체 합계</h3><table><tbody>` + [["need", "필요한 금액 (예상)"], ["prep", "준비한 금액"], ["used", "사용한 금액"], ["left", "남은 금액"]].map(([k, n]) => `<tr class="${k}"><td>${n}</td><td><b data-t="${k}"></b><small data-w="${k}"></small></td></tr>`).join("") + `</tbody></table><p class="sub" id="cashmsg"></p><button id="cashshare">📋 가계부 내용 보내기·복사</button></div>`;
+    $("#cash").innerHTML = h; cashTabs(); cashSum();
+  }
+  function cashSum() {
+    const T = { need: 0, prep: cash.prep.reduce((s, r) => s + num(r.a), 0), used: 0 };
+    cashDays().forEach((d) => { const e = sumE(d.id), a = sumA(d.id); T.need += e; T.used += a; $(`[data-s="e.${d.id}"]`).textContent = eur(e); $(`[data-s="a.${d.id}"]`).textContent = eur(a); });
+    T.left = T.prep - T.used;
+    Object.keys(T).forEach((k) => { $(`[data-t="${k}"]`).textContent = eur(T[k]); $(`[data-w="${k}"]`).textContent = "약 " + won(T[k]); });
+    $(".total .left").classList.toggle("minus", T.left < 0);
+    $("#cashmsg").textContent = T.prep && T.prep < T.need ? `준비한 현금이 예상보다 ${eur(T.need - T.prep)} 적어요. '카드도 됨' 항목은 카드로 내면 됩니다.` : "남은 금액 = 준비한 금액 − 사용한 금액";
+    return T;
+  }
+  const cashSave = () => store.set("cash", cash);
+  $("#cash").addEventListener("input", (e) => {
+    const k = e.target.dataset.k; if (!k) return; const v = e.target.value, [t, a, b] = k.split(".");
+    if (t === "e" || t === "a") cash[t][a + "." + b] = v; else if (t === "xn") cash.x[a][b].n = v; else if (t === "xa") cash.x[a][b].a = v; else if (t === "pn") cash.prep[a].n = v; else if (t === "pa") cash.prep[a].a = v;
+    cashSave(); cashSum();
+  });
+  $("#cash").addEventListener("click", async (e) => {
+    const add = e.target.closest("[data-add]"), del = e.target.closest("[data-del]");
+    if (add) { const d = add.dataset.add, L = d === "prep" ? cash.prep : (cash.x[d] = cash.x[d] || []); L.push({ n: "", a: "" }); cashSave(); renderCash(); const q = $(`[data-k="${d === "prep" ? "pn." + (L.length - 1) : `xn.${d}.${L.length - 1}`}"]`); q.focus({ preventScroll: true }); q.scrollIntoView({ block: "center" }); }
+    if (del) { const [d, i] = del.dataset.del.split("."), L = d === "prep" ? cash.prep : cash.x[d]; if ((L[i].n || L[i].a) && !confirm(`'${L[i].n || "이 줄"}' 줄을 지울까요?`)) return; L.splice(i, 1); cashSave(); renderCash(); }
+    if (e.target.id === "cashshare") {
+      const T = cashSum(), t = ["현금 가계부"].concat(cashDays().map((d) => [`\n[${chipLabel(d)}] 예상 ${eur(sumE(d.id))} / 실제 ${eur(sumA(d.id))}`].concat(CASH[d.id].filter((r) => num(cash.a[d.id + "." + r.id])).map((r) => `- ${r.n}: ${eur(num(cash.a[d.id + "." + r.id]))}`), (cash.x[d.id] || []).filter((r) => r.n || r.a).map((r) => `- ${r.n}: ${eur(num(r.a))}`)).join("\n")), [`\n필요 ${eur(T.need)} · 준비 ${eur(T.prep)} · 사용 ${eur(T.used)} · 남음 ${eur(T.left)}`]).join("\n");
+      try { if (navigator.share) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); e.target.textContent = "✅ 복사했어요"; } } catch (x) {}
+    }
+  });
+  const cashTabs = () => renderDayTabs($("#cashtabs"), store.get("cday", ""), (id) => { store.set("cday", id); cashJump(id); }, cashDays());
+  function cashJump(id) { cashTabs(); const c = id && $("#c-" + id); if (c) window.scrollTo(0, Math.max(0, c.getBoundingClientRect().top + scrollY - $(".top").offsetHeight - $("#cashtabs").offsetHeight - 6)); }
+
   // ---------------- 비상 ----------------
   function renderSos() {
     const S = window.TRIP_SOS;
@@ -240,15 +292,28 @@
   // ---------------- 온라인/오프라인 · 서비스워커 ----------------
   function net() { const on = navigator.onLine; const p = $("#net"); p.textContent = on ? "온라인" : "오프라인"; p.className = "pill " + (on ? "on" : "off"); fxInfo(); }
   window.addEventListener("online", net); window.addEventListener("offline", net);
+  let reg = null, wantUpdate = false;
+  const updBtn = $("#upd"), updText = (t, back) => { updBtn.textContent = t; if (back) setTimeout(() => { updBtn.textContent = "🔄 업데이트 확인"; }, 3500); };
+  $("#built").textContent = window.BUILT ? "마지막 업데이트 " + window.BUILT : "";
+  async function checkUpdate(byUser) {
+    if (!reg) { if (byUser) updText("이 브라우저는 지원하지 않아요", true); return; }
+    if (byUser) { if (!navigator.onLine) return updText("인터넷 연결이 필요해요", true); updText("확인하는 중…"); }
+    try { await reg.update(); } catch (e) { if (byUser) updText("지금은 확인할 수 없어요", true); return; }
+    const w = reg.installing || reg.waiting;
+    if (!byUser) return;
+    if (!w) return updText("✅ 최신 버전이에요", true);
+    wantUpdate = true; updText("⬇ 새 버전 받는 중…"); w.addEventListener("statechange", () => { if (w.state === "redundant") updText("받지 못했어요. 다시 눌러 주세요", true); });
+  }
+  updBtn.addEventListener("click", () => checkUpdate(true));
+  $("#update-btn").addEventListener("click", () => location.reload());
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((reg) => {
-      const watch = (w) => w && w.addEventListener("statechange", () => {
-        if (w.state === "installed" && navigator.serviceWorker.controller) { $("#update").hidden = false; $("#update-btn").onclick = () => w.postMessage("skip"); }
-      });
-      watch(reg.installing); reg.addEventListener("updatefound", () => watch(reg.installing));
-      reg.update().catch(() => {});
+    const had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((r) => { reg = r; checkUpdate(false); });
+    // 막 켰거나 단추를 눌렀으면 바로 새 버전으로, 쓰던 중이면(듣기·입력) 알려 주기만 한다
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!had) return; const busy = !au.paused || /INPUT/.test((document.activeElement || {}).tagName);
+      if (wantUpdate || (performance.now() < 15000 && !busy)) location.reload(); else $("#update").hidden = false;
     });
-    navigator.serviceWorker.addEventListener("controllerchange", () => location.reload());
     navigator.serviceWorker.ready.then(offline);
   } else { $("#ready").textContent = "이 브라우저는 오프라인 저장 미지원"; }
 
@@ -274,7 +339,10 @@
   }
 
   // ---------------- 시작 ----------------
-  renderDay(defaultDay());
-  renderSpeeds(); renderGuide(); initFx(); renderSos(); net();
+  const topH = () => document.documentElement.style.setProperty("--top", $(".top").offsetHeight + "px"); topH();
+  if (window.ResizeObserver) new ResizeObserver(topH).observe($(".top"));
+  syncToday();
+  renderDay(store.get("day", DAYS[0].id));
+  renderSpeeds(); renderGuide(); renderCash(); initFx(); renderSos(); net();
   show(store.get("view", "days"));
 })();
