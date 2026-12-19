@@ -331,13 +331,17 @@
     fxInfo(); if (navigator.onLine) fetchRate(false);
   }
 
-  // ---------------- 현금 가계부 ----------------
-  const CASH = window.TRIP_CASH || {}, cash = Object.assign({ prep: [{ n: "한국에서 환전", a: "" }], e: {}, a: {}, x: {} }, store.get("cash", {}));
+  // ---------------- 가계부 (현금 + 카드) ----------------
+  const CASH = window.TRIP_CASH || {}, cash = Object.assign({ prep: [{ n: "한국에서 환전", a: "" }], e: {}, a: {}, x: {}, p: {} }, store.get("cash", {}));
   const num = (v) => { const n = parseFloat(String(v == null ? "" : v).replace(/\s/g, "").replace(",", ".")); return isNaN(n) ? 0 : n; };
   const eur = (n) => "€" + (Math.round(n * 100) / 100).toLocaleString("ko-KR", { maximumFractionDigits: 2 }), won = (n) => fmt(Math.round(n * fx.rate)) + "원";
   const cashDays = () => DAYS.filter((d) => CASH[d.id]);
   const expOf = (d, r) => { const k = d + "." + r.id; return k in cash.e ? num(cash.e[k]) : r.e; };
-  const sumE = (d) => CASH[d].reduce((s, r) => s + expOf(d, r), 0), sumA = (d) => CASH[d].reduce((s, r) => s + num(cash.a[d + "." + r.id]), 0) + (cash.x[d] || []).reduce((s, r) => s + num(r.a), 0);
+  // 결제 방법: "m" 현금 / "c" 카드. 줄의 표시를 누르면 바뀐다 (예전에 직접 추가한 줄은 현금)
+  const payOf = (d, r) => cash.p[d + "." + r.id] || (r.c ? "m" : "c"), payX = (r) => r.p || "m";
+  const sumE = (d, w) => CASH[d].reduce((s, r) => s + (!w || payOf(d, r) === w ? expOf(d, r) : 0), 0);
+  const sumA = (d, w) => CASH[d].reduce((s, r) => s + (!w || payOf(d, r) === w ? num(cash.a[d + "." + r.id]) : 0), 0) + (cash.x[d] || []).reduce((s, r) => s + (!w || payX(r) === w ? num(r.a) : 0), 0);
+  const PAY = { m: "💶 현금", c: "💳 카드" }, payBtn = (k, p) => `<button class="pay ${p}" data-pay="${k}" aria-label="결제 방법 ${PAY[p].slice(3)}, 누르면 바뀜">${PAY[p]}</button>`;
   const inp = (k, v, ph, l) => `<input type="text" inputmode="decimal" autocomplete="off" data-k="${k}" value="${esc(v == null ? "" : v)}" placeholder="${ph}" aria-label="${esc(l)}">`;
   const XB = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>`;
   // 챙길 지폐 (여유분 포함)
@@ -351,20 +355,23 @@
   }
   function renderCash() {
     let h = renderBills() + cashDays().map((d) => `<div class="card cashday" id="c-${d.id}"><h3>${esc(d.label)}</h3><table><thead><tr><th>내역</th><th>예상 €</th><th>실제 €</th></tr></thead><tbody>` +
-      CASH[d.id].map((r) => { const k = d.id + "." + r.id; return `<tr><td>${esc(r.n)}${r.m ? `<small>${esc(r.m)}</small>` : ""}</td><td>${inp("e." + k, k in cash.e ? cash.e[k] : r.e || "", "0", r.n + " 예상 금액")}</td><td>${inp("a." + k, cash.a[k], "–", r.n + " 실제 금액")}</td></tr>`; }).join("") +
-      (cash.x[d.id] || []).map((r, i) => `<tr class="x"><td colspan="2"><div><button class="del" data-del="${d.id}.${i}" aria-label="이 줄 지우기">${XB}</button><input type="text" data-k="xn.${d.id}.${i}" value="${esc(r.n)}" placeholder="내역 입력" aria-label="내역"></div></td><td>${inp(`xa.${d.id}.${i}`, r.a, "–", "금액")}</td></tr>`).join("") +
-      `</tbody><tfoot><tr><td>합계</td><td data-s="e.${d.id}"></td><td data-s="a.${d.id}"></td></tr></tfoot></table><button class="addrow" data-add="${d.id}">＋ 줄 추가</button></div>`).join("");
+      CASH[d.id].map((r) => { const k = d.id + "." + r.id; return `<tr><td>${esc(r.n)}<div class="pm">${payBtn(k, payOf(d.id, r))}${r.m ? `<small>${esc(r.m)}</small>` : ""}</div></td><td>${inp("e." + k, k in cash.e ? cash.e[k] : r.e || "", "0", r.n + " 예상 금액")}</td><td>${inp("a." + k, cash.a[k], "–", r.n + " 실제 금액")}</td></tr>`; }).join("") +
+      (cash.x[d.id] || []).map((r, i) => `<tr class="x"><td colspan="2"><div><button class="del" data-del="${d.id}.${i}" aria-label="이 줄 지우기">${XB}</button><input type="text" data-k="xn.${d.id}.${i}" value="${esc(r.n)}" placeholder="내역 입력" aria-label="내역">${payBtn(`x.${d.id}.${i}`, payX(r))}</div></td><td>${inp(`xa.${d.id}.${i}`, r.a, "–", "금액")}</td></tr>`).join("") +
+      `</tbody><tfoot>` + [["m", PAY.m], ["c", PAY.c], ["", "합계"]].map(([w, n]) => `<tr class="${w ? "part" : ""}"><td>${n}</td><td data-s="e${w}.${d.id}"></td><td data-s="a${w}.${d.id}"></td></tr>`).join("") + `</tfoot></table><button class="addrow" data-add="${d.id}">＋ 줄 추가</button></div>`).join("");
     h += `<div class="card cashday"><h3>💶 준비한 현금</h3><table><tbody>` + cash.prep.map((r, i) => `<tr class="x"><td><div>${i ? `<button class="del" data-del="prep.${i}" aria-label="이 줄 지우기">${XB}</button>` : ""}<input type="text" data-k="pn.${i}" value="${esc(r.n)}" placeholder="예: 현지 ATM 인출" aria-label="준비 내역"></div></td><td>${inp("pa." + i, r.a, "–", "준비한 금액")}</td></tr>`).join("") + `</tbody></table><button class="addrow" data-add="prep">＋ 줄 추가 (ATM 인출 등)</button></div>`;
-    h += `<div class="card total"><h3>전체 합계</h3><table><tbody>` + [["must", "꼭 현금이어야 하는 금액"], ["need", "카드도 되는 것까지 모두"], ["prep", "준비한 금액"], ["used", "사용한 금액"], ["left", "남은 금액"]].map(([k, n]) => `<tr class="${k}"><td>${n}</td><td><b data-t="${k}"></b><small data-w="${k}"></small></td></tr>`).join("") + `</tbody></table><p class="sub" id="cashmsg"></p><button id="cashshare">📋 가계부 내용 보내기·복사</button></div>`;
+    h += `<div class="card total"><h3>전체 합계</h3><table><tbody>` + [["h", "💶 현금"], ["me", "예상"], ["prep", "준비한 금액"], ["ma", "사용한 금액"], ["left", "남은 현금"], ["h", "💳 카드"], ["ce", "예상"], ["ca", "사용한 금액"], ["h", "현금 + 카드"], ["te", "예상"], ["ta", "사용한 금액"]].map(([k, n]) => k === "h" ? `<tr class="h"><td colspan="2">${n}</td></tr>` : `<tr class="${k === "left" ? k : ""}"><td>${n}</td><td><b data-t="${k}"></b><small data-w="${k}"></small></td></tr>`).join("") + `</tbody></table><p class="sub" id="cashmsg"></p><button id="cashshare">📋 가계부 내용 보내기·복사</button></div>`;
     $("#cash").innerHTML = h; cashSum();
   }
   function cashSum() {
-    const T = { must: 0, need: 0, prep: cash.prep.reduce((s, r) => s + num(r.a), 0), used: 0 };
-    cashDays().forEach((d) => { const e = sumE(d.id), a = sumA(d.id); T.need += e; T.used += a; T.must += CASH[d.id].filter((r) => r.c).reduce((s, r) => s + expOf(d.id, r), 0); $(`[data-s="e.${d.id}"]`).textContent = eur(e); $(`[data-s="a.${d.id}"]`).textContent = eur(a); });
-    T.left = T.prep - T.used;
+    const T = { me: 0, prep: cash.prep.reduce((s, r) => s + num(r.a), 0), ma: 0, ce: 0, ca: 0 };
+    cashDays().forEach((d) => {
+      ["m", "c"].forEach((w) => { T[w + "e"] += sumE(d.id, w); T[w + "a"] += sumA(d.id, w); });
+      ["m", "c", ""].forEach((w) => { $(`[data-s="e${w}.${d.id}"]`).textContent = eur(sumE(d.id, w)); $(`[data-s="a${w}.${d.id}"]`).textContent = eur(sumA(d.id, w)); });
+    });
+    T.te = T.me + T.ce; T.ta = T.ma + T.ca; T.left = T.prep - T.ma;
     Object.keys(T).forEach((k) => { $(`[data-t="${k}"]`).textContent = eur(T[k]); $(`[data-w="${k}"]`).textContent = "약 " + won(T[k]); });
     $(".total .left").classList.toggle("minus", T.left < 0);
-    $("#cashmsg").textContent = T.prep && T.prep < T.must ? `꼭 현금이어야 하는 금액보다 ${eur(T.must - T.prep)} 적어요.` : T.prep && T.prep < T.need ? "현금은 충분해요. '카드도 됨' 항목 일부는 카드로 내면 됩니다." : "남은 금액 = 준비한 금액 − 사용한 금액";
+    $("#cashmsg").textContent = T.prep && T.prep < T.me ? `현금 예상보다 ${eur(T.me - T.prep)} 적게 준비했어요.` : "남은 현금 = 준비한 금액 − 현금으로 쓴 금액. 카드로 쓴 돈은 빼지 않아요.";
     return T;
   }
   const cashSave = () => store.set("cash", cash);
@@ -375,10 +382,12 @@
   });
   $("#cash").addEventListener("click", async (e) => {
     const add = e.target.closest("[data-add]"), del = e.target.closest("[data-del]");
-    if (add) { const d = add.dataset.add, L = d === "prep" ? cash.prep : (cash.x[d] = cash.x[d] || []); L.push({ n: "", a: "" }); cashSave(); renderCash(); const q = $(`[data-k="${d === "prep" ? "pn." + (L.length - 1) : `xn.${d}.${L.length - 1}`}"]`); q.focus({ preventScroll: true }); q.scrollIntoView({ block: "center" }); }
+    if (add) { const d = add.dataset.add, L = d === "prep" ? cash.prep : (cash.x[d] = cash.x[d] || []); L.push(d === "prep" ? { n: "", a: "" } : { n: "", a: "", p: "c" }); cashSave(); renderCash(); const q = $(`[data-k="${d === "prep" ? "pn." + (L.length - 1) : `xn.${d}.${L.length - 1}`}"]`); q.focus({ preventScroll: true }); q.scrollIntoView({ block: "center" }); }
+    const pay = e.target.closest("[data-pay]");
+    if (pay) { const [a, b, i] = pay.dataset.pay.split("."), p = pay.classList.contains("m") ? "c" : "m"; if (a === "x") cash.x[b][i].p = p; else cash.p[a + "." + b] = p; cashSave(); pay.outerHTML = payBtn(pay.dataset.pay, p); cashSum(); }
     if (del) { const [d, i] = del.dataset.del.split("."), L = d === "prep" ? cash.prep : cash.x[d]; if ((L[i].n || L[i].a) && !confirm(`'${L[i].n || "이 줄"}' 줄을 지울까요?`)) return; L.splice(i, 1); cashSave(); renderCash(); }
     if (e.target.id === "cashshare") {
-      const T = cashSum(), t = ["현금 가계부"].concat(cashDays().map((d) => [`\n[${chipLabel(d)}] 예상 ${eur(sumE(d.id))} / 실제 ${eur(sumA(d.id))}`].concat(CASH[d.id].filter((r) => num(cash.a[d.id + "." + r.id])).map((r) => `- ${r.n}: ${eur(num(cash.a[d.id + "." + r.id]))}`), (cash.x[d.id] || []).filter((r) => r.n || r.a).map((r) => `- ${r.n}: ${eur(num(r.a))}`)).join("\n")), [`\n꼭 현금 ${eur(T.must)} · 전체 예상 ${eur(T.need)} · 준비 ${eur(T.prep)} · 사용 ${eur(T.used)} · 남음 ${eur(T.left)}`]).join("\n");
+      const T = cashSum(), t = ["여행 가계부"].concat(cashDays().map((d) => [`\n[${chipLabel(d)}] 예상 ${eur(sumE(d.id))} / 실제 ${eur(sumA(d.id))}`].concat(CASH[d.id].filter((r) => num(cash.a[d.id + "." + r.id])).map((r) => `- ${r.n}: ${eur(num(cash.a[d.id + "." + r.id]))} (${PAY[payOf(d.id, r)].slice(3)})`), (cash.x[d.id] || []).filter((r) => r.n || r.a).map((r) => `- ${r.n}: ${eur(num(r.a))} (${PAY[payX(r)].slice(3)})`)).join("\n")), [`\n현금: 준비 ${eur(T.prep)} · 사용 ${eur(T.ma)} · 남음 ${eur(T.left)}\n카드: 사용 ${eur(T.ca)}\n전체: 예상 ${eur(T.te)} · 사용 ${eur(T.ta)} (약 ${won(T.ta)})`]).join("\n");
       try { if (navigator.share) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); e.target.textContent = "✅ 복사했어요"; } } catch (x) {}
     }
   });
