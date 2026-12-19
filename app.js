@@ -164,8 +164,8 @@
   }
 
   // ---------------- 가이드: 사진만 보이고, 누르면 흰 반투명 팝업에 글 + 음성 ----------------
-  const SPEEDS = [0.8, 1.0, 1.2, 1.5, 1.8, 2.0];
-  let speed = store.get("speed", 1.0), item = null;
+  const SPEEDS = [1.0, 1.2, 1.3, 1.5, 1.8, 2.0];
+  let speed = store.get("speed", 1.0), item = null; if (!SPEEDS.includes(speed)) speed = 1.0;
   const say = $("#say"), au = new Audio(), G = window.TRIP_GUIDE || [];
   au.preservesPitch = au.webkitPreservesPitch = au.mozPreservesPitch = true;
   const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
