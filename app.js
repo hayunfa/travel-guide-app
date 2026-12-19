@@ -195,14 +195,13 @@
     renderDayTabs($("#guidetabs"), cur, (id) => { store.set("gday", id); renderGuide(); window.scrollTo(0, 0); }, days);
     const list = of(DAYS.find((d) => d.id === cur)), open = list.length === 1 ? list[0].id : store.get("gopen", ""); let h = "";
     list.forEach((m) => {
-      const pick = m.items.filter((i) => i.star), only = pick.length && store.get("star." + m.id, 1), shown = only ? pick : m.items, mins = (a) => Math.round(a.reduce((s, i) => s + (i.sec || 0), 0) / 60);
+      const pick = m.items.filter((i) => i.star).length;
       const total = m.items.reduce((a, i) => a + (i.sec || 0), 0);
-      h += `<details class="card gsec" data-id="${m.id}" ${m.id === open ? "open" : ""}><summary><b>${esc(m.name)}</b><span class="sub">${esc(m.day.slice(7).trim())} · ${m.items.length}개 · ${Math.round(total / 60)}분</span></summary><p>${esc(m.intro)}</p>` + (pick.length ? `<div class="seg stars"><button data-star="${m.id}.1" class="${only ? "on" : ""}">⭐ 핵심 ${pick.length}점 · ${mins(pick)}분</button><button data-star="${m.id}.0" class="${only ? "" : "on"}">전체 ${m.items.length}점 · ${mins(m.items)}분</button></div>` : "") +
-        shown.map((it, i) => `<button class="shot${it.away ? " gone" : ""}" data-g="${it.id}" aria-label="${esc(it.title)} 듣기"><img loading="lazy" src="${it.img}" alt="">${it.away ? `<span class="room away">⚠ 여기 없을 수 있어요 · 눌러서 확인</span>` : it.room ? `<span class="room">📍 ${esc(it.room)}</span>` : ""}<span class="hear">▶ 듣기</span><span class="cap">${it.star && !only ? "⭐ " : ""}${i + 1}. ${esc(it.title)}</span></button>`).join("") + `</details>`;
+      h += `<details class="card gsec" data-id="${m.id}" ${m.id === open ? "open" : ""}><summary><b>${esc(m.name)}</b><span class="sub">${esc(m.day.slice(7).trim())} · ${m.items.length}개${pick ? ` (⭐ 핵심 ${pick})` : ""} · ${Math.round(total / 60)}분</span></summary><p>${esc(m.intro)}</p>` +
+        m.items.map((it, i) => `<button class="shot${it.away ? " gone" : ""}" data-g="${it.id}" aria-label="${esc(it.title)} 듣기"><img loading="lazy" src="${it.img}" alt="">${it.away ? `<span class="room away">⚠ 여기 없을 수 있어요 · 눌러서 확인</span>` : it.room ? `<span class="room">📍 ${esc(it.room)}</span>` : ""}<span class="hear">▶ 듣기</span>${it.star ? `<span class="core">⭐ 핵심</span>` : ""}<span class="cap">${i + 1}. ${esc(it.title)}</span></button>`).join("") + `</details>`;
     });
     $("#guide").innerHTML = h + `<p class="sub">바티칸은 한국어 투어를 들으므로 뺐습니다. 글은 각 해설 끝에 적은 자료를 바탕으로 AI가 정리했습니다. 전공자의 설명은 원문을 그대로 옮긴 것이 아니라 우리말로 간추린 것입니다. '전해진다'고 한 일화는 사실로 확인된 것이 아닙니다.</p>`;
     $("#guide").querySelectorAll("details.gsec").forEach((d) => d.addEventListener("toggle", () => { if (d.open) store.set("gopen", d.dataset.id); else if (store.get("gopen") === d.dataset.id) store.set("gopen", ""); }));
-    $("#guide").querySelectorAll("[data-star]").forEach((b) => b.addEventListener("click", () => { const [id, v] = b.dataset.star.split("."); store.set("gopen", id); store.set("star." + id, +v); renderGuide(); }));
     const by = {}; G.forEach((m) => m.items.forEach((it) => { by[it.id] = it; }));
     $("#guide").querySelectorAll(".shot").forEach((b) => b.addEventListener("click", () => openSay(by[b.dataset.g])));
   }
