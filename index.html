@@ -63,9 +63,14 @@
     <div id="talk"></div>
   </section>
 
+  <!-- 티켓: 이 휴대폰에만 저장 -->
+  <section id="v-tix" class="view" hidden>
+    <div id="tix"></div>
+    <input id="tixfile" type="file" hidden><input id="tiximg" type="file" accept="image/*" multiple hidden>
+  </section>
+
   <!-- 현금 가계부 -->
   <section id="v-cash" class="view" hidden>
-    <nav id="cashtabs" class="chips"></nav>
     <p class="sub">3명 합계 · 유로(€). 쓴 금액은 이 휴대폰에만 저장됩니다. 한 사람이 맡아서 적으면 편해요.</p>
     <div id="cash"></div>
   </section>
@@ -103,11 +108,15 @@
 
 <div id="big" hidden role="dialog" aria-label="크게 보기"><button id="big-x" class="xbtn" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button><p id="big-it" lang="it"></p><p id="big-ko"></p><button id="big-p">🔊 소리 내기</button></div>
 
+<div id="tk" hidden role="dialog" aria-labelledby="tk-t"><div class="tkhead"><div><h3 id="tk-t"></h3><p id="tk-m"></p></div><button id="tk-x" class="xbtn" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
+  <div class="seg" id="tk-p"></div><div class="tkpic"><img id="tk-i" alt="티켓"></div><button id="tk-f"></button></div>
+
 <nav class="tabbar">
   <button data-v="days" class="on">📅<span>일정</span></button>
   <button data-v="map">🗺️<span>지도</span></button>
   <button data-v="guide">🎧<span>가이드</span></button>
   <button data-v="talk">🗣️<span>회화</span></button>
+  <button data-v="tix">🎫<span>티켓</span></button>
   <button data-v="cash">👛<span>가계부</span></button>
   <button data-v="fx">💶<span>환율</span></button>
   <button data-v="sos">🆘<span>비상</span></button>
