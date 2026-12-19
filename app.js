@@ -397,7 +397,7 @@
   function renderSos() {
     const S = window.TRIP_SOS;
     $("#sos").innerHTML = `<p class="sub">${esc(S.note)}</p><table class="sos">` +
-      S.rows.map((r) => `<tr class="${r.hot ? "hot" : ""}"><td><b>${esc(r.k)}</b><br><span class="sub">${esc(r.n)}</span></td><td><a href="tel:${r.t.replace(/[^+\d]/g, "")}">${esc(r.t)}</a></td></tr>`).join("") +
+      S.rows.map((r) => `<tr class="${r.hot ? "hot" : ""}"><td><b>${esc(r.k)}</b><br><span class="sub">${esc(r.n)}</span></td><td><a href="${r.u || "tel:" + r.t.replace(/[^+\d]/g, "")}">${esc(r.t)}</a></td></tr>`).join("") +
       `</table>` + S.cards.map((c) => `<div class="card"><h3>${esc(c.t)}</h3><p>${esc(c.b)}</p></div>`).join("");
   }
 
