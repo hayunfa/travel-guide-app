@@ -1,5 +1,6 @@
 # Photo credits (Wikimedia Commons)
 
+- img/w_cipro.jpg: [Blackcat](https://commons.wikimedia.org/wiki/File:Roma_-_Stazione_metro_A_Cipro_ingresso.jpg) · CC BY-SA 4.0
 - img/g_colo_out.jpg: [FeaturedPics](https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg) · CC BY-SA 4.0
 - img/g_colo_arena.jpg: [SRP1998](https://commons.wikimedia.org/wiki/File:Rome_-_Colosseum_hypogeum.jpg) · CC BY 4.0
 - img/g_colo_seat.jpg: [SRP1998](https://commons.wikimedia.org/wiki/File:Rome_-_Colosseum,_interior_overview.jpg) · CC BY 4.0

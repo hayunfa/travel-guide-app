@@ -195,12 +195,14 @@
     renderDayTabs($("#guidetabs"), cur, (id) => { store.set("gday", id); renderGuide(); window.scrollTo(0, 0); }, days);
     const list = of(DAYS.find((d) => d.id === cur)), open = list.length === 1 ? list[0].id : store.get("gopen", ""); let h = "";
     list.forEach((m) => {
+      const pick = m.items.filter((i) => i.star), only = pick.length && store.get("star." + m.id, 1), shown = only ? pick : m.items, mins = (a) => Math.round(a.reduce((s, i) => s + (i.sec || 0), 0) / 60);
       const total = m.items.reduce((a, i) => a + (i.sec || 0), 0);
-      h += `<details class="card gsec" data-id="${m.id}" ${m.id === open ? "open" : ""}><summary><b>${esc(m.name)}</b><span class="sub">${esc(m.day.slice(7).trim())} · ${m.items.length}개 · ${Math.round(total / 60)}분</span></summary><p>${esc(m.intro)}</p>` +
-        m.items.map((it, i) => `<button class="shot${it.away ? " gone" : ""}" data-g="${it.id}" aria-label="${esc(it.title)} 듣기"><img loading="lazy" src="${it.img}" alt="">${it.away ? `<span class="room away">⚠ 여기 없을 수 있어요 · 눌러서 확인</span>` : it.room ? `<span class="room">📍 ${esc(it.room)}</span>` : ""}<span class="hear">▶ 듣기</span><span class="cap">${i + 1}. ${esc(it.title)}</span></button>`).join("") + `</details>`;
+      h += `<details class="card gsec" data-id="${m.id}" ${m.id === open ? "open" : ""}><summary><b>${esc(m.name)}</b><span class="sub">${esc(m.day.slice(7).trim())} · ${m.items.length}개 · ${Math.round(total / 60)}분</span></summary><p>${esc(m.intro)}</p>` + (pick.length ? `<div class="seg stars"><button data-star="${m.id}.1" class="${only ? "on" : ""}">⭐ 핵심 ${pick.length}점 · ${mins(pick)}분</button><button data-star="${m.id}.0" class="${only ? "" : "on"}">전체 ${m.items.length}점 · ${mins(m.items)}분</button></div>` : "") +
+        shown.map((it, i) => `<button class="shot${it.away ? " gone" : ""}" data-g="${it.id}" aria-label="${esc(it.title)} 듣기"><img loading="lazy" src="${it.img}" alt="">${it.away ? `<span class="room away">⚠ 여기 없을 수 있어요 · 눌러서 확인</span>` : it.room ? `<span class="room">📍 ${esc(it.room)}</span>` : ""}<span class="hear">▶ 듣기</span><span class="cap">${it.star && !only ? "⭐ " : ""}${i + 1}. ${esc(it.title)}</span></button>`).join("") + `</details>`;
     });
     $("#guide").innerHTML = h + `<p class="sub">바티칸은 한국어 투어를 들으므로 뺐습니다. 글은 각 해설 끝에 적은 자료를 바탕으로 AI가 정리했습니다. 전공자의 설명은 원문을 그대로 옮긴 것이 아니라 우리말로 간추린 것입니다. '전해진다'고 한 일화는 사실로 확인된 것이 아닙니다.</p>`;
     $("#guide").querySelectorAll("details.gsec").forEach((d) => d.addEventListener("toggle", () => { if (d.open) store.set("gopen", d.dataset.id); else if (store.get("gopen") === d.dataset.id) store.set("gopen", ""); }));
+    $("#guide").querySelectorAll("[data-star]").forEach((b) => b.addEventListener("click", () => { const [id, v] = b.dataset.star.split("."); store.set("gopen", id); store.set("star." + id, +v); renderGuide(); }));
     const by = {}; G.forEach((m) => m.items.forEach((it) => { by[it.id] = it; }));
     $("#guide").querySelectorAll(".shot").forEach((b) => b.addEventListener("click", () => openSay(by[b.dataset.g])));
   }
@@ -298,7 +300,7 @@
   }
 
   // ---------------- 환율 ----------------
-  const FALLBACK = { rate: 1500, date: "계획표 기준", source: "기본값(1€=1,500원)" };
+  const FALLBACK = { rate: 1439.74, date: "2026-12-18 기준", source: "일정표 기준 환율" };
   let fx = store.get("fx", FALLBACK);
   const fmt = (n, d = 0) => n.toLocaleString("ko-KR", { maximumFractionDigits: d });
   function fxInfo() {
@@ -339,8 +341,17 @@
   const sumE = (d) => CASH[d].reduce((s, r) => s + expOf(d, r), 0), sumA = (d) => CASH[d].reduce((s, r) => s + num(cash.a[d + "." + r.id]), 0) + (cash.x[d] || []).reduce((s, r) => s + num(r.a), 0);
   const inp = (k, v, ph, l) => `<input type="text" inputmode="decimal" autocomplete="off" data-k="${k}" value="${esc(v == null ? "" : v)}" placeholder="${ph}" aria-label="${esc(l)}">`;
   const XB = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>`;
+  // 챙길 지폐 (여유분 포함)
+  const BILLS = window.TRIP_BILLS || {}, bval = (b) => Object.keys(b).reduce((s, k) => s + k * b[k], 0), btxt = (b) => Object.keys(b).sort((x, y) => y - x).map((k) => `€${k}×${b[k]}장`).join(" + ");
+  const mustOf = (d) => CASH[d].filter((r) => r.c).reduce((s, r) => s + r.e, 0);
+  function renderBills() {
+    const all = {}; Object.keys(BILLS).forEach((d) => Object.keys(BILLS[d]).forEach((k) => { all[k] = (all[k] || 0) + BILLS[d][k]; })); const must = cashDays().reduce((s, d) => s + mustOf(d.id), 0);
+    return `<details class="card bills" open><summary>💶 챙길 유로 <b>${eur(bval(all))}</b></summary><table><thead><tr><th>날짜</th><th>챙길 돈</th><th>지폐</th></tr></thead><tbody>` +
+      cashDays().map((d) => `<tr><td>${esc(chipLabel(d))}</td><td><b>${eur(bval(BILLS[d.id]))}</b><small>필요 ${eur(mustOf(d.id))} + 여유 ${eur(bval(BILLS[d.id]) - mustOf(d.id))}</small></td><td>${btxt(BILLS[d.id])}</td></tr>`).join("") +
+      `<tr><td>예비</td><td><b>${eur(bval(BILLS.spare))}</b></td><td>${btxt(BILLS.spare)}</td></tr></tbody><tfoot><tr><td>총합</td><td>${eur(bval(all))}<small>필요 ${eur(must)} + 여유 ${eur(bval(all) - must)}</small></td><td>${btxt(all)}</td></tr></tfoot></table><p class="sub">식사·택시·교통·간식·투어리스트 텍스는 카드로 내는 기준이에요. €5권이 없으면 €5×2장을 €10×1장으로 바꾸세요.</p></details>`;
+  }
   function renderCash() {
-    let h = cashDays().map((d) => `<div class="card cashday" id="c-${d.id}"><h3>${esc(d.label)}</h3><table><thead><tr><th>내역</th><th>예상 €</th><th>실제 €</th></tr></thead><tbody>` +
+    let h = renderBills() + cashDays().map((d) => `<div class="card cashday" id="c-${d.id}"><h3>${esc(d.label)}</h3><table><thead><tr><th>내역</th><th>예상 €</th><th>실제 €</th></tr></thead><tbody>` +
       CASH[d.id].map((r) => { const k = d.id + "." + r.id; return `<tr><td>${esc(r.n)}${r.m ? `<small>${esc(r.m)}</small>` : ""}</td><td>${inp("e." + k, k in cash.e ? cash.e[k] : r.e || "", "0", r.n + " 예상 금액")}</td><td>${inp("a." + k, cash.a[k], "–", r.n + " 실제 금액")}</td></tr>`; }).join("") +
       (cash.x[d.id] || []).map((r, i) => `<tr class="x"><td colspan="2"><div><button class="del" data-del="${d.id}.${i}" aria-label="이 줄 지우기">${XB}</button><input type="text" data-k="xn.${d.id}.${i}" value="${esc(r.n)}" placeholder="내역 입력" aria-label="내역"></div></td><td>${inp(`xa.${d.id}.${i}`, r.a, "–", "금액")}</td></tr>`).join("") +
       `</tbody><tfoot><tr><td>합계</td><td data-s="e.${d.id}"></td><td data-s="a.${d.id}"></td></tr></tfoot></table><button class="addrow" data-add="${d.id}">＋ 줄 추가</button></div>`).join("");
