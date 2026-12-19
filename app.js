@@ -8,7 +8,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   // ---------------- 탭 전환 ----------------
-  const views = ["days", "map", "guide", "cash", "fx", "sos"];
+  const views = ["days", "map", "guide", "talk", "cash", "fx", "sos"];
   function show(v) {
     views.forEach((x) => { $("#v-" + x).hidden = x !== v; });
     document.querySelectorAll(".tabbar button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
@@ -28,7 +28,7 @@
   function syncToday() { const t = todayId(); if (!t || t === lastToday) return false; lastToday = t; ["day", "mapday", "gday", "cday"].forEach((k) => store.set(k, t)); return true; }
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) return; checkUpdate(false);
-    if (say.hidden && box.hidden && syncToday()) { renderDay(store.get("day")); if (map) renderMapDay(store.get("mapday")); renderGuide(); if (!$("#v-cash").hidden) cashJump(store.get("cday")); }
+    if (say.hidden && box.hidden && big.hidden && syncToday()) { renderDay(store.get("day")); if (map) renderMapDay(store.get("mapday")); renderGuide(); if (!$("#v-cash").hidden) cashJump(store.get("cday")); }
   });
   function chipLabel(d) { return d.label.replace(/^DAY \d+ · /, ""); }
   function renderDayTabs(target, cur, onPick, list = DAYS) {
@@ -63,8 +63,8 @@
     history.pushState({ box: 1 }, "");            // 휴대폰 '뒤로' 버튼으로도 닫히게
   }
   // 팝업 공통: 닫기 단추·바깥 누르기·Esc·휴대폰 '뒤로' 모두 같은 길로 닫힌다
-  function hideAll() { box.hidden = true; say.hidden = true; document.body.style.overflow = ""; stopSay(); }
-  function closePop() { if (box.hidden && say.hidden) return; hideAll(); if (history.state && history.state.box) history.back(); }
+  function hideAll() { box.hidden = true; say.hidden = true; big.hidden = true; document.body.style.overflow = ""; stopSay(); }
+  function closePop() { if (box.hidden && say.hidden && big.hidden) return; hideAll(); if (history.state && history.state.box) history.back(); }
   window.addEventListener("popstate", hideAll);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePop(); });
   box.addEventListener("click", (e) => { if (e.target.id === "box-img") e.target.classList.toggle("zoom"); else if (!e.target.closest("#box-cap")) closePop(); });
@@ -175,8 +175,9 @@
   const play = () => { au.playbackRate = au.defaultPlaybackRate = speed; au.play().catch(mark); };
   function stopSay() { if (!au.paused) au.pause(); item = null; }
   function openSay(it) {
-    item = it; $("#say-t").textContent = it.title; $("#say-s").textContent = it.sub;
-    $("#say-b").innerHTML = `<div class="txt">${esc(it.text)}</div><p class="src">근거: ${esc(it.src)}</p>`;
+    pa.pause(); lit(""); item = it; $("#say-t").textContent = it.title; $("#say-s").textContent = it.sub;
+    $("#say-b").innerHTML = (it.away ? `<p class="awaybox">⚠ ${esc(it.away)}</p>` : "") + (it.room ? `<p class="roomline">📍 ${esc(it.room)}</p>` : "") + `<div class="txt">${esc(it.text)}</div><p class="src">근거: ${esc(it.src)}</p>` +
+      (it.pro ? `<div class="pro"><h4>🎓 전공자의 설명</h4><div class="txt">${esc(it.pro)}</div><p class="src">근거: ${esc(it.prosrc)}</p></div>` : "");
     say.hidden = false; $("#say-b").scrollTop = 0; document.body.style.overflow = "hidden"; history.pushState({ box: 1 }, "");
     au.src = `audio/${it.id}.mp3`; tick(); play(); mark();
   }
@@ -195,12 +196,40 @@
     list.forEach((m) => {
       const total = m.items.reduce((a, i) => a + (i.sec || 0), 0);
       h += `<details class="card gsec" data-id="${m.id}" ${m.id === open ? "open" : ""}><summary><b>${esc(m.name)}</b><span class="sub">${esc(m.day.slice(7).trim())} · ${m.items.length}개 · ${Math.round(total / 60)}분</span></summary><p>${esc(m.intro)}</p>` +
-        m.items.map((it, i) => `<button class="shot" data-g="${it.id}" aria-label="${esc(it.title)} 듣기"><img loading="lazy" src="${it.img}" alt=""><span class="hear">▶ 듣기</span><span class="cap">${i + 1}. ${esc(it.title)}</span></button>`).join("") + `</details>`;
+        m.items.map((it, i) => `<button class="shot${it.away ? " gone" : ""}" data-g="${it.id}" aria-label="${esc(it.title)} 듣기"><img loading="lazy" src="${it.img}" alt="">${it.away ? `<span class="room away">⚠ 여기 없을 수 있어요 · 눌러서 확인</span>` : it.room ? `<span class="room">📍 ${esc(it.room)}</span>` : ""}<span class="hear">▶ 듣기</span><span class="cap">${i + 1}. ${esc(it.title)}</span></button>`).join("") + `</details>`;
     });
-    $("#guide").innerHTML = h + `<p class="sub">바티칸은 한국어 투어를 들으므로 뺐습니다. 글은 각 해설 끝에 적은 자료를 바탕으로 AI가 정리했습니다. '전해진다'고 한 일화는 사실로 확인된 것이 아닙니다.</p>`;
+    $("#guide").innerHTML = h + `<p class="sub">바티칸은 한국어 투어를 들으므로 뺐습니다. 글은 각 해설 끝에 적은 자료를 바탕으로 AI가 정리했습니다. 전공자의 설명은 원문을 그대로 옮긴 것이 아니라 우리말로 간추린 것입니다. '전해진다'고 한 일화는 사실로 확인된 것이 아닙니다.</p>`;
     $("#guide").querySelectorAll("details.gsec").forEach((d) => d.addEventListener("toggle", () => { if (d.open) store.set("gopen", d.dataset.id); else if (store.get("gopen") === d.dataset.id) store.set("gopen", ""); }));
     const by = {}; G.forEach((m) => m.items.forEach((it) => { by[it.id] = it; }));
     $("#guide").querySelectorAll(".shot").forEach((b) => b.addEventListener("click", () => openSay(by[b.dataset.g])));
+  }
+
+  // ---------------- 회화: 누르면 이탈리아 사람 목소리, 🔍 = 상대에게 크게 보여 주기 ----------------
+  const TALK = window.TRIP_TALK || [], pa = new Audio(), big = $("#big"); let bigp = null;
+  pa.preservesPitch = pa.webkitPreservesPitch = true;
+  const lit = (id) => document.querySelectorAll(".ph1").forEach((e) => e.classList.toggle("on", e.dataset.p === id));
+  function speak(id, slow) { stopSay(); pa.src = `audio/${id}.mp3`; pa.playbackRate = pa.defaultPlaybackRate = slow ? 0.65 : 1; lit(id); pa.play().catch(() => lit("")); }
+  pa.addEventListener("ended", () => lit(""));
+  function openTr(sl, tl) { const t = $("#trtext").value.trim(); window.open(`https://translate.google.com/?sl=${sl}&tl=${tl}&op=translate${t ? "&text=" + encodeURIComponent(t) : ""}`, "_blank", "noopener"); }
+  function renderTalk() {
+    const T = TALK.find((t) => t.id === store.get("talk", "basic")) || TALK[0]; if (!T) return;
+    $("#talktabs").innerHTML = TALK.map((t) => `<button data-t="${t.id}" class="${t === T ? "on" : ""}">${esc(t.name)}</button>`).join("");
+    const on = $("#talktabs .on"); $("#talktabs").scrollLeft = on.offsetLeft - 60;
+    $("#talktabs").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { store.set("talk", b.dataset.t); renderTalk(); window.scrollTo(0, 0); }));
+    $("#talklist").innerHTML = `<p class="sub">${esc(T.tip)}<br>문장을 누르면 소리가 나고, 🐢는 천천히, 🔍는 상대에게 크게 보여 줍니다.</p>` + T.groups.map((g) => `<h3 class="talkg">${esc(g.name)}</h3>` + g.items.map((p) => `<div class="ph1${p.hear ? " them" : ""}" data-p="${p.id}"><button class="go"><b>${esc(p.ko)}</b><i lang="it">${esc(p.it)}</i><small>${esc(p.pr)}</small></button><button class="sq" data-slow aria-label="천천히 듣기">🐢</button><button class="sq" data-big aria-label="크게 보여 주기">🔍</button></div>`).join("")).join("");
+  }
+  function initTalk() {
+    $("#talk").innerHTML = `<div id="talklist"></div><details class="card tr"><summary>💬 여기 없는 말은 구글 번역으로</summary><textarea id="trtext" placeholder="한국어로 적고 아래 단추를 누르세요" aria-label="번역할 말"></textarea><div class="row"><button class="main" data-tr="ko,it">한국어 → 이탈리아어</button><button data-tr="it,ko">이탈리아어 → 한국어</button></div><p class="sub">서로 말을 주고받을 때는 구글 번역 앱의 <b>대화</b> 단추를 쓰세요. 한국에서 미리 앱을 깔고 이탈리아어를 내려받아 두면 인터넷이 없을 때도 글자 번역이 됩니다. 적은 글은 구글로 보내지니 여권·카드 번호는 적지 마세요.</p></details>`;
+    $("#talk").insertBefore($(".tr"), $("#talklist")); renderTalk();
+    $("#talk").addEventListener("click", (e) => {
+      const tr = e.target.closest("[data-tr]"); if (tr) return openTr(...tr.dataset.tr.split(","));
+      const r = e.target.closest(".ph1"), b = e.target.closest("button"); if (!r || !b) return;
+      if ("big" in b.dataset) {
+        bigp = r.dataset.p; $("#big-it").textContent = $("i", r).textContent; $("#big-ko").textContent = $("b", r).textContent;
+        big.hidden = false; document.body.style.overflow = "hidden"; history.pushState({ box: 1 }, "");
+      } else speak(r.dataset.p, "slow" in b.dataset);
+    });
+    $("#big-x").addEventListener("click", () => closePop()); $("#big-p").addEventListener("click", () => speak(bigp));
   }
 
   // ---------------- 환율 ----------------
@@ -311,7 +340,7 @@
     navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((r) => { reg = r; checkUpdate(false); });
     // 막 켰거나 단추를 눌렀으면 바로 새 버전으로, 쓰던 중이면(듣기·입력) 알려 주기만 한다
     navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if (!had) return; const busy = !au.paused || /INPUT/.test((document.activeElement || {}).tagName);
+      if (!had) return; const busy = !au.paused || !pa.paused || !big.hidden || /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName);
       if (wantUpdate || (performance.now() < 15000 && !busy)) location.reload(); else $("#update").hidden = false;
     });
     navigator.serviceWorker.ready.then(offline);
@@ -343,6 +372,6 @@
   if (window.ResizeObserver) new ResizeObserver(topH).observe($(".top"));
   syncToday();
   renderDay(store.get("day", DAYS[0].id));
-  renderSpeeds(); renderGuide(); renderCash(); initFx(); renderSos(); net();
+  renderSpeeds(); renderGuide(); initTalk(); renderCash(); initFx(); renderSos(); net();
   show(store.get("view", "days"));
 })();
