@@ -200,7 +200,7 @@
       h += `<details class="card gsec" data-id="${m.id}" ${m.id === open ? "open" : ""}><summary><b>${esc(m.name)}</b><span class="sub">${esc(m.day.slice(7).trim())} · ${m.items.length}개${pick ? ` (⭐ 핵심 ${pick})` : ""} · ${Math.round(total / 60)}분</span></summary><p>${esc(m.intro)}</p>` +
         m.items.map((it, i) => `<button class="shot${it.away ? " gone" : ""}" data-g="${it.id}" aria-label="${esc(it.title)} 듣기"><img loading="lazy" src="${it.img}" alt="">${it.away ? `<span class="room away">⚠ 여기 없을 수 있어요 · 눌러서 확인</span>` : it.room ? `<span class="room">📍 ${esc(it.room)}</span>` : ""}<span class="hear">▶ 듣기</span>${it.star ? `<span class="core">⭐ 핵심</span>` : ""}<span class="cap">${i + 1}. ${esc(it.title)}</span></button>`).join("") + `</details>`;
     });
-    $("#guide").innerHTML = h + `<p class="sub">바티칸은 한국어 투어를 들으므로 뺐습니다. 글은 각 해설 끝에 적은 자료를 바탕으로 AI가 정리했습니다. 전공자의 설명은 원문을 그대로 옮긴 것이 아니라 우리말로 간추린 것입니다. '전해진다'고 한 일화는 사실로 확인된 것이 아닙니다.</p>`;
+    $("#guide").innerHTML = h + `<p class="sub">바티칸은 투어에서 해설을 들으므로, 가기 전에 미리 읽는 글로 넣었습니다(유로자전거나라 코스 순서). 글은 각 해설 끝에 적은 자료를 바탕으로 AI가 정리했습니다. 전공자의 설명은 원문을 그대로 옮긴 것이 아니라 우리말로 간추린 것입니다. '전해진다'고 한 일화는 사실로 확인된 것이 아닙니다.</p>`;
     $("#guide").querySelectorAll("details.gsec").forEach((d) => d.addEventListener("toggle", () => { if (d.open) store.set("gopen", d.dataset.id); else if (store.get("gopen") === d.dataset.id) store.set("gopen", ""); }));
     const by = {}; G.forEach((m) => m.items.forEach((it) => { by[it.id] = it; }));
     $("#guide").querySelectorAll(".shot").forEach((b) => b.addEventListener("click", () => openSay(by[b.dataset.g])));

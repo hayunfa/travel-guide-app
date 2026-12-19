@@ -141,4 +141,24 @@
 - img/g_verita.jpg: [Fabrizio Garrisi](https://commons.wikimedia.org/wiki/File:50-_Gian_Lorenzo_Bernini,_La_Verit%C3%A0_svelata_dal_Tempo,_1645-52_-FG01.jpg) · CC BY-SA 4.0
 - img/g_capra.jpg: [Daderot](https://commons.wikimedia.org/wiki/File:The_Goat_Amalthea_with_the_Infant_Jupiter_and_a_Faun,_by_Gian_Lorenzo_Bernini,_1609-1615,_marble_-_Galleria_Borghese_-_Rome,_Italy_-_DSC04644.jpg) · Public domain
 - img/g_scipione.jpg: [Sailko](https://commons.wikimedia.org/wiki/File:Gianlorenzo_bernini,_busto_del_cardinale_scipione_borghese_II,_1632_(galleria_borghese)_01.jpg) · CC BY 3.0
+- img/g_stefaneschi.jpg: [Karelj](https://commons.wikimedia.org/wiki/File:Giotto_Stefaneschi_triptychi_Vatican_museum.jpg) · Public domain
+- img/g_trasf.jpg: [Raphael](https://commons.wikimedia.org/wiki/File:Transfigurazione_(Raffaello)_September_2015-1a.jpg) · CC BY-SA 4.0
+- img/g_jerome.jpg: [Hay Kranen](https://commons.wikimedia.org/wiki/File:Saint_Jerome_Leonardo_-_image_only_(Q972196).jpg) · CC0
+- img/g_deposiz.jpg: [Caravaggio](https://commons.wikimedia.org/wiki/File:Michelangelo_Caravaggio_052.jpg) · Public domain
+- img/g_pigna.jpg: [Wknight94](https://commons.wikimedia.org/wiki/File:Cortile_della_Pigna_pine_cone_2.jpg) · CC BY-SA 3.0
+- img/g_belvedere.jpg: [Marie-Lan Nguyen](https://commons.wikimedia.org/wiki/File:Belvedere_Apollo_Pio-Clementino_Inv1015_n5.jpg) · CC BY 2.5
+- img/g_laocoonte.jpg: [Hagesandros, Athenedoros, and Polydoros](https://commons.wikimedia.org/wiki/File:Laocoon_and_His_Sons_black.jpg) · CC BY-SA 4.0
+- img/g_animali.jpg: [Daderot](https://commons.wikimedia.org/wiki/File:Sala_degli_animali_-_Museo_Pio-Clementino_-_Vatican_Museums_-_DSC00984.jpg) · Public domain
+- img/g_torso.jpg: [Yair Haklai](https://commons.wikimedia.org/wiki/File:Belvedere_Torso-Vatican_Museums.jpg) · CC BY-SA 3.0
+- img/g_rotonda.jpg: [Rudolf Schürer](https://commons.wikimedia.org/wiki/File:Musei_vaticani_-_sala_della_Rotonda_-_Porphyrschale.jpg) · CC BY-SA 4.0
+- img/g_mappe.jpg: [Sonse](https://commons.wikimedia.org/wiki/File:Gallery_of_Maps_%E2%80%A2_Galleria_delle_carte_geografiche,_Vatican_Museums_%E2%80%A2_Musei_Vaticani_(46074954734).jpg) · CC BY 2.0
+- img/g_atene.jpg: [Raphael](https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg) · Public domain
+- img/g_disputa.jpg: [Antoine Taveneaux](https://commons.wikimedia.org/wiki/File:Raphael%27s_Disputation_of_the_Holy_Sacrament.jpg) · CC BY-SA 3.0
+- img/g_volta.jpg: [Michelangelo](https://commons.wikimedia.org/wiki/File:CAPPELLA_SISTINA_Ceiling.jpg) · CC BY-SA 3.0
+- img/g_adamo.jpg: [Michelangelo](https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg) · Public domain
+- img/g_giudizio_mi.jpg: [Michelangelo](https://commons.wikimedia.org/wiki/File:Last_Judgement_(Michelangelo).jpg) · Public domain
+- img/g_pieta.jpg: [original file by Stanislav Traykov](https://commons.wikimedia.org/wiki/File:Pieta_de_Michelangelo_-_Vaticano.jpg) · CC BY 2.5
+- img/g_cupola_sp.jpg: [Alvesgaspar](https://commons.wikimedia.org/wiki/File:Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg) · CC BY-SA 4.0
+- img/g_baldac.jpg: [Jorge Royan](https://commons.wikimedia.org/wiki/File:St._Peter%27s_Baldachin_by_Bernini.jpg) · CC BY-SA 3.0
+- img/g_piazza_sp.jpg: [Lars Curfs (Grashoofd)](https://commons.wikimedia.org/wiki/File:Saint_Peter%27s_Square_view_from_the_dome_of_Saint_Peter%27s_Basilica_(2010).jpg) · CC BY-SA 3.0
 - img/g_prisoners.jpg: [AnonymousUnknown author / Jörg Bittner Unna](https://commons.wikimedia.org/wiki/File:%27Atlas_Slave%27_by_Michelangelo_-_JBU_01.jpg) · Public domain / CC BY-SA 3.0
