@@ -237,7 +237,7 @@ table.sos tr.hot a{background:#35546e;border-color:#35546e;color:#fff}
 .fmap{scroll-margin-top:70px}
 
 body.locked .built,body.locked main,body.locked .tabbar,body.locked .status{display:none}
-#lock{max-width:340px;margin:16vh auto;padding:0 20px;text-align:center}
+#lock{max-width:340px;margin:16vh auto;padding:0 20px;text-align:center;word-break:keep-all;font-size:18px}
 #lock[hidden]{display:none}
 #lock input{width:100%;box-sizing:border-box;font-size:22px;text-align:center;padding:12px;margin:14px 0;border-radius:16px;border:1px solid #d5dce5;background:#fff;color:#1d2b36}
 #lock button{width:100%;font-size:18px;padding:13px;border-radius:99px;border:0;background:#1f3f77;color:#fff}

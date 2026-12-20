@@ -278,16 +278,16 @@
   }
   async function tixUnpack(f) {
     let o; try { o = JSON.parse(await f.text()); } catch (e) {} if (!o || !o.it27tix) throw "티켓묶음 파일이 아니에요. 다른 파일을 골라 주세요.";
-    const un = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0)); let code = ""; try { code = localStorage.getItem("it27.code") || ""; } catch (e) {}
+    const un = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0)); let code = window.TRIP_PACK_KEY || "";
     for (let n = 0; n < 2; n++) {
-      if (!code) code = (prompt("가족 접속 코드를 넣어 주세요") || "").toLowerCase().replace(/[^a-z0-9]/g, ""); if (!code) throw "";
+      if (!code) code = (prompt("티켓 묶음 코드를 넣어 주세요") || "").toLowerCase().replace(/[^a-z0-9]/g, ""); if (!code) throw "";
       try {
         const k0 = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
         const k = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: un(o.salt), iterations: o.n }, k0, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
         return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: un(o.iv) }, k, un(o.ct))));
       } catch (e) { code = ""; }
     }
-    throw "접속 코드가 맞지 않아요.";
+    throw "티켓 묶음을 열 수 없어요. 새로 만든 파일인지 확인해 주세요.";
   }
   // 사진은 긴 쪽 2400 으로 줄여 저장
   const shrink = async (f) => { const u = URL.createObjectURL(f), i = new Image(); i.src = u; await i.decode(); const z = Math.min(1, 2400 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(i.naturalWidth * z); c.height = Math.round(i.naturalHeight * z); const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); return c.toDataURL("image/jpeg", 0.9); };
