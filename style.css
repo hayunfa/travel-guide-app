@@ -223,6 +223,19 @@ body:not(.moved) #daytabs,body:not(.moved) #guidetabs,body:not(.moved) #talktabs
 table.sos tr.hot a{background:#35546e;border-color:#35546e;color:#fff}
 #cashxls{width:100%;background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;padding:13px;margin-bottom:8px}
 
+/* 층별 약도 (우피치) */
+.fmap{margin:12px 0 20px}.ftabs{display:flex;gap:6px;margin-bottom:8px}.ftabs button{flex:1;padding:9px 0;border-radius:99px}.ftabs button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.fsvg{padding:6px;border-radius:18px;background:#f2f5f9}.fsvg svg{display:block;width:100%;height:auto;max-height:150vw;touch-action:manipulation}
+.fsvg text{font-size:20px;text-anchor:middle;fill:#5c6b7b;font-weight:600;pointer-events:none}.fsvg rect{stroke:#fff;stroke-width:3}
+.fsvg .hall rect{fill:#e3e9f1;stroke:none}.fsvg .rm rect{fill:#cfd9e7}.fsvg .shut rect{fill:#e4e4e4}.fsvg .shut text{fill:#9a9a9a;font-size:18px}
+.fsvg .has{cursor:pointer;outline:none}.fsvg .has>rect:first-child{fill:#a9c0e2}.fsvg .has text{fill:#17305c;font-weight:700}.fsvg .has.on>rect:first-child,.fsvg .has:focus-visible>rect:first-child{fill:#ffd96b}
+.fsvg .has .hit{fill:transparent;stroke:none}.fsvg .has .bd{fill:#1f3f77;stroke:none}.fsvg .has .bn{fill:#fff;font-size:21px}
+.fsvg .way{fill:none;stroke:#e08a3c;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:2 15;pointer-events:none}.fsvg marker path{fill:#e08a3c}
+.fsvg .mk.s{fill:#b45f12;font-weight:800;font-size:22px;paint-order:stroke;stroke:#fff;stroke-width:6px}.fsvg .mk.w{fill:#6a7886;font-size:18px}.fsvg .edge{font-size:21px;fill:#3c4956}.fsvg .river{fill:#2f7fa3}
+.fpick{margin-top:8px}.fpick button{display:flex;align-items:center;gap:12px;width:100%;margin-top:6px;padding:8px 12px 8px 8px;border-radius:16px;text-align:left}.fpick img{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none}
+.fpick span{flex:1;min-width:0}.fpick b{display:block;font-size:15px}.fpick small{color:var(--mut,#5c6b7b)}.fpick i{font-style:normal;color:var(--acc)}
+.fmap{scroll-margin-top:70px}
+
 body.locked .built,body.locked main,body.locked .tabbar,body.locked .status{display:none}
 #lock{max-width:340px;margin:16vh auto;padding:0 20px;text-align:center}
 #lock[hidden]{display:none}

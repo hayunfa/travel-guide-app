@@ -161,4 +161,8 @@
 - img/g_cupola_sp.jpg: [Alvesgaspar](https://commons.wikimedia.org/wiki/File:Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg) · CC BY-SA 4.0
 - img/g_baldac.jpg: [Jorge Royan](https://commons.wikimedia.org/wiki/File:St._Peter%27s_Baldachin_by_Bernini.jpg) · CC BY-SA 3.0
 - img/g_piazza_sp.jpg: [Lars Curfs (Grashoofd)](https://commons.wikimedia.org/wiki/File:Saint_Peter%27s_Square_view_from_the_dome_of_Saint_Peter%27s_Basilica_(2010).jpg) · CC BY-SA 3.0
+- img/g_angelico.jpg: [Fra Angelico](https://commons.wikimedia.org/wiki/File:Fra%27_Angelico_-_Incoronazione_della_Vergine_-_Google_Art_Project.jpg) · Public domain
+- img/g_arpie.jpg: [Andrea del Sarto](https://commons.wikimedia.org/wiki/File:Andrea_del_Sarto_-_Madonna_delle_Arpie_-_Google_Art_Project.jpg) · Public domain
+- img/g_spedalingo.jpg: [Rosso Fiorentino](https://commons.wikimedia.org/wiki/File:Rosso_Fiorentino_-_Spedalingo_Altarpiece_-_Google_Art_Project.jpg) · Public domain
+- img/g_leda.jpg: [Sailko](https://commons.wikimedia.org/wiki/File:Tintoretto,_leda_e_il_cigno,_1550_ca.jpg) · CC BY 3.0
 - img/g_prisoners.jpg: [AnonymousUnknown author / Jörg Bittner Unna](https://commons.wikimedia.org/wiki/File:%27Atlas_Slave%27_by_Michelangelo_-_JBU_01.jpg) · Public domain / CC BY-SA 3.0

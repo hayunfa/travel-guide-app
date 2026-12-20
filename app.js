@@ -193,6 +193,25 @@
     $(".saysp").innerHTML = SPEEDS.map((s) => `<button data-s="${s}" class="${s === speed ? "on" : ""}">${s.toFixed(1)}×</button>`).join("");
     $(".saysp").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { speed = +b.dataset.s; store.set("speed", speed); renderSpeeds(); au.playbackRate = au.defaultPlaybackRate = speed; }));
   }
+  // 층별 약도: 번호가 있는 방을 누르면 그 방의 작품이 나온다
+  const floorBox = (m) => `<div class="fmap" data-m="${m.id}"><div class="ftabs">${m.floors.map((f, i) => `<button data-f="${i}">${esc(f.name)}</button>`).join("")}</div><div class="fsvg"></div><div class="fpick" aria-live="polite"></div><p class="sub">공식 안내도(2026년 10월)를 보고 새로 그린 약도라 크기는 실제와 조금 다릅니다. 숫자는 아래 작품 번호, 회색은 공사로 닫힌 방입니다.</p></div>`;
+  function initFloor(box, by) {
+    const m = G.find((x) => x.id === box.dataset.m), no = (id) => m.items.findIndex((i) => i.id === id) + 1;
+    const go = (n) => {
+      const f = m.floors[n]; store.set("floor", n); $(".fsvg", box).innerHTML = f.svg; $(".fpick", box).innerHTML = `<p class="sub">번호가 있는 방을 눌러 보세요.</p>`;
+      box.querySelectorAll(".ftabs button").forEach((b) => b.classList.toggle("on", +b.dataset.f === n));
+      box.querySelectorAll(".has").forEach((r) => {
+        const pick = () => {
+          box.querySelectorAll(".has").forEach((x) => x.classList.toggle("on", x === r));
+          $(".fpick", box).innerHTML = f.rooms[r.dataset.room].map((id) => `<button data-g="${id}"><img src="${by[id].img}" alt=""><span><b>${no(id)}. ${esc(by[id].title)}</b><small>${esc(by[id].room)}</small></span><i>▶</i></button>`).join("");
+          $(".fpick", box).querySelectorAll("button").forEach((b) => b.addEventListener("click", () => openSay(by[b.dataset.g])));
+          $(".fpick", box).scrollIntoView({ block: "nearest", behavior: "smooth" });
+        };
+        r.addEventListener("click", pick); r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+      });
+    };
+    box.querySelectorAll(".ftabs button").forEach((b) => b.addEventListener("click", () => go(+b.dataset.f))); go(m.floors[store.get("floor", 0)] ? store.get("floor", 0) : 0);
+  }
   function renderGuide() {
     const of = (d) => G.filter((m) => m.day.startsWith(chipLabel(d))), days = DAYS.filter((d) => of(d).length);
     let cur = store.get("gday", ""), i = DAYS.findIndex((d) => d.id === cur); if (!days.some((d) => d.id === cur)) cur = (i > 0 ? days[days.length - 1] : days[0]).id;
@@ -201,12 +220,13 @@
     list.forEach((m) => {
       const pick = m.items.filter((i) => i.star).length;
       const total = m.items.reduce((a, i) => a + (i.sec || 0), 0);
-      h += `<details class="card gsec" data-id="${m.id}" ${m.id === open ? "open" : ""}><summary><img class="th" loading="lazy" src="${m.items[0].img}" alt=""><b>${esc(m.name)}</b><span class="sub">${esc(m.day.slice(7).trim())} · ${m.items.length}개${pick ? ` (⭐ 핵심 ${pick})` : ""} · ${Math.round(total / 60)}분</span></summary><p>${esc(m.intro)}</p>` +
+      h += `<details class="card gsec" data-id="${m.id}" ${m.id === open ? "open" : ""}><summary><img class="th" loading="lazy" src="${m.items[0].img}" alt=""><b>${esc(m.name)}</b><span class="sub">${esc(m.day.slice(7).trim())} · ${m.items.length}개${pick ? ` (⭐ 핵심 ${pick})` : ""} · ${Math.round(total / 60)}분</span></summary><p>${esc(m.intro)}</p>` + (m.floors ? floorBox(m) : "") +
         m.items.map((it, i) => `<button class="shot${it.away ? " gone" : ""}" data-g="${it.id}" aria-label="${esc(it.title)} 듣기"><img loading="lazy" src="${it.img}" alt="">${it.away ? `<span class="room away">⚠ 여기 없을 수 있어요 · 눌러서 확인</span>` : it.room ? `<span class="room">📍 ${esc(it.room)}</span>` : ""}<span class="hear">▶ 듣기</span>${it.star ? `<span class="core">⭐ 핵심</span>` : ""}<span class="cap">${i + 1}. ${esc(it.title)}</span></button>`).join("") + `</details>`;
     });
     $("#guide").innerHTML = h + `<p class="sub">바티칸은 투어에서 해설을 들으므로, 가기 전에 미리 읽는 글로 넣었습니다(유로자전거나라 코스 순서). 글은 각 해설 끝에 적은 자료를 바탕으로 AI가 정리했습니다. 전공자의 설명은 원문을 그대로 옮긴 것이 아니라 우리말로 간추린 것입니다. '전해진다'고 한 일화는 사실로 확인된 것이 아닙니다.</p>`;
     $("#guide").querySelectorAll("details.gsec").forEach((d) => d.addEventListener("toggle", () => { if (d.open) store.set("gopen", d.dataset.id); else if (store.get("gopen") === d.dataset.id) store.set("gopen", ""); }));
     const by = {}; G.forEach((m) => m.items.forEach((it) => { by[it.id] = it; }));
+    $("#guide").querySelectorAll(".fmap").forEach((b) => initFloor(b, by));
     $("#guide").querySelectorAll(".shot").forEach((b) => b.addEventListener("click", () => openSay(by[b.dataset.g])));
   }
 
