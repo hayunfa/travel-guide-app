@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#dde4ee">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="이탈리아 여행">
 <title>이탈리아 여행</title>
@@ -40,6 +40,7 @@
 
   <!-- 지도 -->
   <section id="v-map" class="view" hidden>
+    <h2 class="vt">지도</h2>
     <nav id="maptabs" class="chips"></nav>
     <div id="mapvers" class="seg"></div>
     <div id="mapregs" class="seg small"></div>
@@ -53,30 +54,35 @@
 
   <!-- 가이드 -->
   <section id="v-guide" class="view" hidden>
+    <h2 class="vt">가이드</h2>
     <nav id="guidetabs" class="chips"></nav>
     <div id="guide"></div>
   </section>
 
   <!-- 회화 -->
   <section id="v-talk" class="view" hidden>
+    <h2 class="vt">회화</h2>
     <nav id="talktabs" class="chips"></nav>
     <div id="talk"></div>
   </section>
 
   <!-- 티켓: 이 휴대폰에만 저장 -->
   <section id="v-tix" class="view" hidden>
+    <h2 class="vt">티켓</h2>
     <div id="tix"></div>
     <input id="tixfile" type="file" hidden><input id="tiximg" type="file" accept="image/*" multiple hidden>
   </section>
 
   <!-- 가계부 -->
   <section id="v-cash" class="view" hidden>
+    <h2 class="vt">가계부</h2>
     <p class="sub">3명 합계 · 유로(€). 쓴 금액은 이 휴대폰에만 저장됩니다. 한 사람이 맡아서 적으면 편해요.</p>
     <div id="cash"></div>
   </section>
 
   <!-- 환율 -->
   <section id="v-fx" class="view" hidden>
+    <h2 class="vt">환율</h2>
     <div class="card fx">
       <label>유로 (€)<input id="eur" type="number" inputmode="decimal" placeholder="0"></label>
       <div class="swap">⇅</div>
@@ -93,6 +99,7 @@
 
   <!-- 비상 -->
   <section id="v-sos" class="view" hidden>
+    <h2 class="vt">비상</h2>
     <div id="sos"></div>
   </section>
 </main>
@@ -112,14 +119,14 @@
   <div class="seg" id="tk-p"></div><div class="tkpic"><img id="tk-i" alt="티켓"></div><button id="tk-f"></button></div>
 
 <nav class="tabbar">
-  <button data-v="days" class="on">📅<span>일정</span></button>
-  <button data-v="map">🗺️<span>지도</span></button>
-  <button data-v="guide">🎧<span>가이드</span></button>
-  <button data-v="talk">🗣️<span>회화</span></button>
-  <button data-v="tix">🎫<span>티켓</span></button>
-  <button data-v="cash">👛<span>가계부</span></button>
-  <button data-v="fx">💶<span>환율</span></button>
-  <button data-v="sos">🆘<span>비상</span></button>
+  <button data-v="days" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>일정</span></button>
+  <button data-v="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.2-4.4 6.5-7.8 6.5-11A6.5 6.5 0 0 0 5.500 10c0 3.200 2.300 6.600 6.500 11z"/><circle cx="12" cy="10" r="2.300"/></svg><span>지도</span></button>
+  <button data-v="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 15v-3a7.500 7.500 0 0 1 15 0v3"/><rect x="3.800" y="14" width="4" height="6" rx="1.800"/><rect x="16.200" y="14" width="4" height="6" rx="1.800"/></svg><span>가이드</span></button>
+  <button data-v="talk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.500c0 4-3.600 7-8 7-1 0-2-.2-2.900-.5L4.500 20l1.300-3.700A6.600 6.600 0 0 1 4 11.500c0-4 3.600-7 8-7s8 3 8 7z"/><path d="M9 11.500h.01M12 11.500h.01M15 11.500h.01"/></svg><span>회화</span></button>
+  <button data-v="tix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500A1.500 1.500 0 0 1 5.500 7h13A1.500 1.500 0 0 1 20 8.500v1.700a1.900 1.900 0 0 0 0 3.600v1.700a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 15.500v-1.700a1.900 1.900 0 0 0 0-3.600z"/><path d="M14 7.500v9" stroke-dasharray="2 2.200"/></svg><span>티켓</span></button>
+  <button data-v="cash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7.500V6a1.500 1.500 0 0 0-1.900-1.450L5.500 7.200A2 2 0 0 0 4 9.100V17a2.500 2.500 0 0 0 2.500 2.500h11A2.500 2.500 0 0 0 20 17v-7a2.500 2.500 0 0 0-2.500-2.500H6"/><path d="M16 13.500h.01"/></svg><span>가계부</span></button>
+  <button data-v="fx"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.200"/><path d="M15.300 8.800a4 4 0 1 0 0 6.400M7.500 11h5.500M7.500 13.200h4.800"/></svg><span>환율</span></button>
+  <button data-v="sos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 4.500h2.600l1.400 3.700-1.900 1.500a11 11 0 0 0 5.700 5.700l1.500-1.900 3.700 1.400v2.600a2 2 0 0 1-2.200 2A14.800 14.800 0 0 1 4.500 6.700a2 2 0 0 1 2-2.200z"/></svg><span>비상</span></button>
 </nav>
 
 <script src="vendor/maplibre/maplibre-gl.js"></script>

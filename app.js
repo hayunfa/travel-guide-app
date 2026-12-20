@@ -12,7 +12,7 @@
   function show(v) {
     views.forEach((x) => { $("#v-" + x).hidden = x !== v; });
     document.querySelectorAll(".tabbar button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
-    store.set("view", v);
+    store.set("view", v); document.body.dataset.v = v;
     if (v === "map") initMap();
     window.scrollTo(0, 0);
     if (v === "cash") cashJump(todayId());
@@ -36,24 +36,28 @@
     target.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => onPick(b.dataset.id)));
     const on = target.querySelector(".on"); if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
   }
+  const HERO = { day1: "g_trevi", day2: "g_colo_out", day3: "w_sanpietro", day4: "w_michel", day5: "g_duomo_mi", day6: "g_terrazze", day7: "w_farnese" };
+  const icon = (v) => $(`.tabbar [data-v="${v}"] svg`).outerHTML;
   function renderDay(id) {
     store.set("day", id);
     const d = DAYS.find((x) => x.id === id) || DAYS[0];
     renderDayTabs($("#daytabs"), d.id, renderDay);
     const verKey = "ver." + d.id; let vi = store.get(verKey, 0); if (!d.versions[vi]) vi = 0;
-    let h = `<div class="dayhead"><h2>${esc(d.label)}</h2><p>${esc(d.title)}</p></div>`;
+    const [no, date] = d.label.split(" · "), [where, stay] = d.title.split(" · 🏨 ");
+    const go = ((window.TRIP_PLACES || {})[d.id] ? `<button id="tomap">${icon("map")}<span>지도 보기</span></button>` : "") +
+      ((window.TRIP_GUIDE || []).some((m) => m.day.startsWith(chipLabel(d))) ? `<button id="toguide">${icon("guide")}<span>가이드 듣기</span></button>` : "");
+    let h = `<div class="hero"><img src="img/${HERO[d.id]}.jpg" alt=""><div class="dayhead"><small>${esc(no)}</small><h2>${esc(date)}</h2><p>${esc(where)}</p>${stay ? `<p class="stay">${esc(stay)}</p>` : ""}</div>${go ? `<div class="go">${go}</div>` : ""}</div>`;
     if (d.versions.length > 1) {
       h += `<div class="seg" id="vers">` + d.versions.map((v, i) => `<button data-i="${i}" class="${i === vi ? "on" : ""}">${esc(v.label)}</button>`).join("") + `</div>`;
     }
     h += `<div class="daytix"></div><ul class="tl">${d.versions[vi].html}</ul>`;
     if (d.rain) h += `<details class="rain"><summary>${esc(d.rain.title)}</summary>${d.rain.html}</details>`;
-    h += `<p class="sub">🗺️ <a href="#" id="tomap">${d.versions.length > 1 ? esc(d.versions[vi].label) + " " : ""}지도 보기</a></p>`;
     $("#day").innerHTML = h;
     dayTix(d.id);
     const vers = $("#vers");
     if (vers) vers.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { store.set(verKey, +b.dataset.i); renderDay(d.id); }));
-    $("#tomap").addEventListener("click", (e) => { e.preventDefault(); store.set("mapday", d.id); show("map"); renderMapDay(d.id); });
-    if (!(window.TRIP_PLACES || {})[d.id]) $("#tomap").parentNode.remove();
+    if ($("#tomap")) $("#tomap").addEventListener("click", () => { store.set("mapday", d.id); show("map"); renderMapDay(d.id); });
+    if ($("#toguide")) $("#toguide").addEventListener("click", () => { store.set("gday", d.id); renderGuide(); show("guide"); });
   }
   // ---------------- 사진 크게 보기(팝업) ----------------
   const box = $("#box"), tk = $("#tk");
@@ -197,7 +201,7 @@
     list.forEach((m) => {
       const pick = m.items.filter((i) => i.star).length;
       const total = m.items.reduce((a, i) => a + (i.sec || 0), 0);
-      h += `<details class="card gsec" data-id="${m.id}" ${m.id === open ? "open" : ""}><summary><b>${esc(m.name)}</b><span class="sub">${esc(m.day.slice(7).trim())} · ${m.items.length}개${pick ? ` (⭐ 핵심 ${pick})` : ""} · ${Math.round(total / 60)}분</span></summary><p>${esc(m.intro)}</p>` +
+      h += `<details class="card gsec" data-id="${m.id}" ${m.id === open ? "open" : ""}><summary><img class="th" loading="lazy" src="${m.items[0].img}" alt=""><b>${esc(m.name)}</b><span class="sub">${esc(m.day.slice(7).trim())} · ${m.items.length}개${pick ? ` (⭐ 핵심 ${pick})` : ""} · ${Math.round(total / 60)}분</span></summary><p>${esc(m.intro)}</p>` +
         m.items.map((it, i) => `<button class="shot${it.away ? " gone" : ""}" data-g="${it.id}" aria-label="${esc(it.title)} 듣기"><img loading="lazy" src="${it.img}" alt="">${it.away ? `<span class="room away">⚠ 여기 없을 수 있어요 · 눌러서 확인</span>` : it.room ? `<span class="room">📍 ${esc(it.room)}</span>` : ""}<span class="hear">▶ 듣기</span>${it.star ? `<span class="core">⭐ 핵심</span>` : ""}<span class="cap">${i + 1}. ${esc(it.title)}</span></button>`).join("") + `</details>`;
     });
     $("#guide").innerHTML = h + `<p class="sub">바티칸은 투어에서 해설을 들으므로, 가기 전에 미리 읽는 글로 넣었습니다(유로자전거나라 코스 순서). 글은 각 해설 끝에 적은 자료를 바탕으로 AI가 정리했습니다. 전공자의 설명은 원문을 그대로 옮긴 것이 아니라 우리말로 간추린 것입니다. '전해진다'고 한 일화는 사실로 확인된 것이 아닙니다.</p>`;
@@ -453,6 +457,7 @@
   // ---------------- 시작 ----------------
   const topH = () => document.documentElement.style.setProperty("--top", $(".top").offsetHeight + "px"); topH();
   if (window.ResizeObserver) new ResizeObserver(topH).observe($(".top"));
+  const moved = () => document.body.classList.toggle("moved", scrollY > 60); addEventListener("scroll", moved, { passive: true });
   syncToday();
   renderDay(store.get("day", DAYS[0].id));
   renderSpeeds(); renderGuide(); initTalk(); initTix(); renderCash(); initFx(); renderSos(); net();
