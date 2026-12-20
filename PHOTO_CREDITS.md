@@ -165,4 +165,8 @@
 - img/g_arpie.jpg: [Andrea del Sarto](https://commons.wikimedia.org/wiki/File:Andrea_del_Sarto_-_Madonna_delle_Arpie_-_Google_Art_Project.jpg) · Public domain
 - img/g_spedalingo.jpg: [Rosso Fiorentino](https://commons.wikimedia.org/wiki/File:Rosso_Fiorentino_-_Spedalingo_Altarpiece_-_Google_Art_Project.jpg) · Public domain
 - img/g_leda.jpg: [Sailko](https://commons.wikimedia.org/wiki/File:Tintoretto,_leda_e_il_cigno,_1550_ca.jpg) · CC BY 3.0
+- img/g_magnificat.jpg: [Sandro Botticelli](https://commons.wikimedia.org/wiki/File:Magnificat_Madonna_-_Botticelli_(uffici)_b.jpg) · Public domain
+- img/g_angiolino.jpg: [Francesco Bini](https://commons.wikimedia.org/wiki/File:Rosso_fiorentino,_angelo_musicante,_1521.jpg) · CC BY-SA 4.0
+- img/g_rabbino.jpg: [Rembrandt](https://commons.wikimedia.org/wiki/File:Rembrandt_Harmenszoon_van_Rijn_(Leida_1606_%E2%80%93_Amsterdam_1669)_-_Portrait_of_an_old_man_(The_Old_Rabbi)_-_16_-_Galleria_Palatina.jpg) · Public domain
+- img/g_durer.jpg: [Albrecht Dürer](https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Adorazione_dei_Magi_-_Google_Art_Project.jpg) · Public domain
 - img/g_prisoners.jpg: [AnonymousUnknown author / Jörg Bittner Unna](https://commons.wikimedia.org/wiki/File:%27Atlas_Slave%27_by_Michelangelo_-_JBU_01.jpg) · Public domain / CC BY-SA 3.0
