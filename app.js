@@ -355,7 +355,7 @@
     fxInfo(); if (navigator.onLine) fetchRate(false);
   }
 
-  // ---------------- 가계부 (현금 + 카드) ----------------
+  // ---------------- 가계부 (현금 + 체크카드 + 신용카드) ----------------
   const CASH = window.TRIP_CASH || {}, cash = Object.assign({ prep: [{ n: "한국에서 환전", a: "" }], e: {}, a: {}, x: {}, p: {} }, store.get("cash", {}));
   // 줄 구성이 바뀌면(예: 택시 3번 → 한 번씩) 예전 줄에 적어 둔 실제 금액은 '직접 추가한 줄'로 옮겨 잃어버리지 않게 한다
   const OLD = { "day2.taxi": "택시 (전에 적은 금액)", "day3.metro": "지하철 (전에 적은 금액)", "day4.move": "택시·버스 (전에 적은 금액)", "day5.metro": "지하철 (전에 적은 금액)", "day6.metro": "지하철 (전에 적은 금액)" };
@@ -364,11 +364,11 @@
   const eur = (n) => "€" + (Math.round(n * 100) / 100).toLocaleString("ko-KR", { maximumFractionDigits: 2 }), won = (n) => fmt(Math.round(n * fx.rate)) + "원";
   const cashDays = () => DAYS.filter((d) => CASH[d.id]);
   const expOf = (d, r) => { const k = d + "." + r.id; return k in cash.e ? num(cash.e[k]) : r.e; };
-  // 결제 방법: "m" 현금 / "c" 카드. 줄의 표시를 누르면 바뀐다 (예전에 직접 추가한 줄은 현금)
+  // 결제 방법: "m" 현금 / "c" 체크카드(트래블카드, 기본) / "r" 신용카드. 줄의 표시를 누르면 차례로 바뀐다 (예전 기록의 "c"는 체크카드, 예전에 직접 추가한 줄은 현금)
   const payOf = (d, r) => cash.p[d + "." + r.id] || (r.c ? "m" : "c"), payX = (r) => r.p || "m";
   const sumE = (d, w) => CASH[d].reduce((s, r) => s + (!w || payOf(d, r) === w ? expOf(d, r) : 0), 0);
   const sumA = (d, w) => CASH[d].reduce((s, r) => s + (!w || payOf(d, r) === w ? num(cash.a[d + "." + r.id]) : 0), 0) + (cash.x[d] || []).reduce((s, r) => s + (!w || payX(r) === w ? num(r.a) : 0), 0);
-  const PAY = { m: "💶 현금", c: "💳 카드" }, payBtn = (k, p) => `<button class="pay ${p}" data-pay="${k}" aria-label="결제 방법 ${PAY[p].slice(3)}, 누르면 바뀜">${PAY[p]}</button>`;
+  const PAY = { m: "💶 현금", c: "💳 체크카드", r: "💳 신용카드" }, PW = Object.keys(PAY), payBtn = (k, p) => `<button class="pay ${p}" data-pay="${k}" aria-label="결제 방법 ${PAY[p].slice(3)}, 누르면 바뀜">${PAY[p]}</button>`;
   const inp = (k, v, ph, l) => `<input type="text" inputmode="decimal" autocomplete="off" data-k="${k}" value="${esc(v == null ? "" : v)}" placeholder="${ph}" aria-label="${esc(l)}">`;
   const XB = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>`;
   // 챙길 지폐 (여유분 포함)
@@ -384,18 +384,18 @@
     let h = renderBills() + cashDays().map((d) => `<div class="card cashday" id="c-${d.id}"><h3>${esc(d.label)}</h3><table><thead><tr><th>내역</th><th>예상 €</th><th>실제 €</th></tr></thead><tbody>` +
       CASH[d.id].map((r) => { const k = d.id + "." + r.id; return `<tr><td>${esc(r.n)}<div class="pm">${payBtn(k, payOf(d.id, r))}${r.m ? `<small>${esc(r.m)}</small>` : ""}</div></td><td>${inp("e." + k, k in cash.e ? cash.e[k] : r.e || "", "0", r.n + " 예상 금액")}</td><td>${inp("a." + k, cash.a[k], "–", r.n + " 실제 금액")}</td></tr>`; }).join("") +
       (cash.x[d.id] || []).map((r, i) => `<tr class="x"><td colspan="2"><div><button class="del" data-del="${d.id}.${i}" aria-label="이 줄 지우기">${XB}</button><input type="text" data-k="xn.${d.id}.${i}" value="${esc(r.n)}" placeholder="내역 입력" aria-label="내역">${payBtn(`x.${d.id}.${i}`, payX(r))}</div></td><td>${inp(`xa.${d.id}.${i}`, r.a, "–", "금액")}</td></tr>`).join("") +
-      `</tbody><tfoot>` + [["m", PAY.m], ["c", PAY.c], ["", "합계"]].map(([w, n]) => `<tr class="${w ? "part" : ""}"><td>${n}</td><td data-s="e${w}.${d.id}"></td><td data-s="a${w}.${d.id}"></td></tr>`).join("") + `</tfoot></table><button class="addrow" data-add="${d.id}">＋ 줄 추가</button></div>`).join("");
+      `</tbody><tfoot>` + PW.map((w) => [w, PAY[w]]).concat([["", "합계"]]).map(([w, n]) => `<tr class="${w ? "part" : ""}"><td>${n}</td><td data-s="e${w}.${d.id}"></td><td data-s="a${w}.${d.id}"></td></tr>`).join("") + `</tfoot></table><button class="addrow" data-add="${d.id}">＋ 줄 추가</button></div>`).join("");
     h += `<div class="card cashday"><h3>💶 준비한 현금</h3><table><tbody>` + cash.prep.map((r, i) => `<tr class="x"><td><div>${i ? `<button class="del" data-del="prep.${i}" aria-label="이 줄 지우기">${XB}</button>` : ""}<input type="text" data-k="pn.${i}" value="${esc(r.n)}" placeholder="예: 현지 ATM 인출" aria-label="준비 내역"></div></td><td>${inp("pa." + i, r.a, "–", "준비한 금액")}</td></tr>`).join("") + `</tbody></table><button class="addrow" data-add="prep">＋ 줄 추가 (ATM 인출 등)</button></div>`;
-    h += `<div class="card total"><h3>전체 합계</h3><table><tbody>` + [["h", "💶 현금"], ["me", "예상"], ["prep", "준비한 금액"], ["ma", "사용한 금액"], ["left", "남은 현금"], ["h", "💳 카드"], ["ce", "예상"], ["ca", "사용한 금액"], ["h", "현금 + 카드"], ["te", "예상"], ["ta", "사용한 금액"]].map(([k, n]) => k === "h" ? `<tr class="h"><td colspan="2">${n}</td></tr>` : `<tr class="${k === "left" ? k : ""}"><td>${n}</td><td><b data-t="${k}"></b><small data-w="${k}"></small></td></tr>`).join("") + `</tbody></table><p class="sub" id="cashmsg"></p><button id="cashxls">📊 엑셀 파일로 내보내기</button><button id="cashshare">📋 글로 보내기·복사</button><p class="sub">엑셀 파일을 카카오톡 ‘나와의 채팅’이나 메일로 보내면 PC에서 열 수 있어요. 여행 중에도 가끔 내보내 두면 휴대폰을 잃어버려도 기록이 남습니다.</p></div>`;
+    h += `<div class="card total"><h3>전체 합계</h3><table><tbody>` + [["h", "💶 현금"], ["me", "예상"], ["prep", "준비한 금액"], ["ma", "사용한 금액"], ["left", "남은 현금"], ["h", "💳 체크카드"], ["ce", "예상"], ["ca", "사용한 금액"], ["h", "💳 신용카드"], ["re", "예상"], ["ra", "사용한 금액"], ["h", "현금 + 체크카드 + 신용카드"], ["te", "예상"], ["ta", "사용한 금액"]].map(([k, n]) => k === "h" ? `<tr class="h"><td colspan="2">${n}</td></tr>` : `<tr class="${k === "left" ? k : ""}"><td>${n}</td><td><b data-t="${k}"></b><small data-w="${k}"></small></td></tr>`).join("") + `</tbody></table><p class="sub" id="cashmsg"></p><button id="cashxls">📊 엑셀 파일로 내보내기</button><button id="cashshare">📋 글로 보내기·복사</button><p class="sub">트래블월렛·트래블로그로 낸 돈은 체크카드예요. 각 줄의 결제 표시를 누르면 현금 → 체크카드 → 신용카드 순서로 바뀝니다.</p><p class="sub">엑셀 파일을 카카오톡 ‘나와의 채팅’이나 메일로 보내면 PC에서 열 수 있어요. 여행 중에도 가끔 내보내 두면 휴대폰을 잃어버려도 기록이 남습니다.</p></div>`;
     $("#cash").innerHTML = h; cashSum();
   }
   function cashSum() {
-    const T = { me: 0, prep: cash.prep.reduce((s, r) => s + num(r.a), 0), ma: 0, ce: 0, ca: 0 };
+    const T = { me: 0, prep: cash.prep.reduce((s, r) => s + num(r.a), 0), ma: 0, ce: 0, ca: 0, re: 0, ra: 0 };
     cashDays().forEach((d) => {
-      ["m", "c"].forEach((w) => { T[w + "e"] += sumE(d.id, w); T[w + "a"] += sumA(d.id, w); });
-      ["m", "c", ""].forEach((w) => { $(`[data-s="e${w}.${d.id}"]`).textContent = eur(sumE(d.id, w)); $(`[data-s="a${w}.${d.id}"]`).textContent = eur(sumA(d.id, w)); });
+      PW.forEach((w) => { T[w + "e"] += sumE(d.id, w); T[w + "a"] += sumA(d.id, w); });
+      PW.concat("").forEach((w) => { $(`[data-s="e${w}.${d.id}"]`).textContent = eur(sumE(d.id, w)); $(`[data-s="a${w}.${d.id}"]`).textContent = eur(sumA(d.id, w)); });
     });
-    T.te = T.me + T.ce; T.ta = T.ma + T.ca; T.left = T.prep - T.ma;
+    T.te = T.me + T.ce + T.re; T.ta = T.ma + T.ca + T.ra; T.left = T.prep - T.ma;
     Object.keys(T).forEach((k) => { $(`[data-t="${k}"]`).textContent = eur(T[k]); $(`[data-w="${k}"]`).textContent = "약 " + won(T[k]); });
     $(".total .left").classList.toggle("minus", T.left < 0);
     $("#cashmsg").textContent = T.prep && T.prep < T.me ? `현금 예상보다 ${eur(T.me - T.prep)} 적게 준비했어요.` : "남은 현금 = 준비한 금액 − 현금으로 쓴 금액. 카드로 쓴 돈은 빼지 않아요.";
@@ -411,11 +411,11 @@
     const add = e.target.closest("[data-add]"), del = e.target.closest("[data-del]");
     if (add) { const d = add.dataset.add, L = d === "prep" ? cash.prep : (cash.x[d] = cash.x[d] || []); L.push(d === "prep" ? { n: "", a: "" } : { n: "", a: "", p: "c" }); cashSave(); renderCash(); const q = $(`[data-k="${d === "prep" ? "pn." + (L.length - 1) : `xn.${d}.${L.length - 1}`}"]`); q.focus({ preventScroll: true }); q.scrollIntoView({ block: "center" }); }
     const pay = e.target.closest("[data-pay]");
-    if (pay) { const [a, b, i] = pay.dataset.pay.split("."), p = pay.classList.contains("m") ? "c" : "m"; if (a === "x") cash.x[b][i].p = p; else cash.p[a + "." + b] = p; cashSave(); pay.outerHTML = payBtn(pay.dataset.pay, p); cashSum(); }
+    if (pay) { const [a, b, i] = pay.dataset.pay.split("."), p = PW[(PW.findIndex((w) => pay.classList.contains(w)) + 1) % PW.length]; if (a === "x") cash.x[b][i].p = p; else cash.p[a + "." + b] = p; cashSave(); pay.outerHTML = payBtn(pay.dataset.pay, p); cashSum(); }
     if (del) { const [d, i] = del.dataset.del.split("."), L = d === "prep" ? cash.prep : cash.x[d]; if ((L[i].n || L[i].a) && !confirm(`'${L[i].n || "이 줄"}' 줄을 지울까요?`)) return; L.splice(i, 1); cashSave(); renderCash(); }
     if (e.target.id === "cashxls") return cashExcel(e.target);
     if (e.target.id === "cashshare") {
-      const T = cashSum(), t = ["여행 가계부"].concat(cashDays().map((d) => [`\n[${chipLabel(d)}] 예상 ${eur(sumE(d.id))} / 실제 ${eur(sumA(d.id))}`].concat(CASH[d.id].filter((r) => num(cash.a[d.id + "." + r.id])).map((r) => `- ${r.n}: ${eur(num(cash.a[d.id + "." + r.id]))} (${PAY[payOf(d.id, r)].slice(3)})`), (cash.x[d.id] || []).filter((r) => r.n || r.a).map((r) => `- ${r.n}: ${eur(num(r.a))} (${PAY[payX(r)].slice(3)})`)).join("\n")), [`\n현금: 준비 ${eur(T.prep)} · 사용 ${eur(T.ma)} · 남음 ${eur(T.left)}\n카드: 사용 ${eur(T.ca)}\n전체: 예상 ${eur(T.te)} · 사용 ${eur(T.ta)} (약 ${won(T.ta)})`]).join("\n");
+      const T = cashSum(), t = ["여행 가계부"].concat(cashDays().map((d) => [`\n[${chipLabel(d)}] 예상 ${eur(sumE(d.id))} / 실제 ${eur(sumA(d.id))}`].concat(CASH[d.id].filter((r) => num(cash.a[d.id + "." + r.id])).map((r) => `- ${r.n}: ${eur(num(cash.a[d.id + "." + r.id]))} (${PAY[payOf(d.id, r)].slice(3)})`), (cash.x[d.id] || []).filter((r) => r.n || r.a).map((r) => `- ${r.n}: ${eur(num(r.a))} (${PAY[payX(r)].slice(3)})`)).join("\n")), [`\n현금: 준비 ${eur(T.prep)} · 사용 ${eur(T.ma)} · 남음 ${eur(T.left)}\n체크카드: 사용 ${eur(T.ca)}\n신용카드: 사용 ${eur(T.ra)}\n전체: 예상 ${eur(T.te)} · 사용 ${eur(T.ta)} (약 ${won(T.ta)})`]).join("\n");
       try { if (navigator.share) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); e.target.textContent = "✅ 복사했어요"; } } catch (x) {}
     }
   });
@@ -442,19 +442,19 @@
     return new Blob([...parts, ...dir, le([0x4b50, 2], [0x0605, 2], [0, 2], [0, 2], [cnt, 2], [cnt, 2], [dl, 4], [off, 4], [0, 2])], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
   }
   function cashBook() {
-    const W = { m: "현금", c: "카드" }, R = [["날짜", "내역", "메모", "결제", "예상 (€)", "사용 (€)", "사용 (원)"].map((h) => [h, 2])], days = cashDays(), round = (n) => Math.round(n * 100) / 100;
+    const W = { m: "현금", c: "체크카드", r: "신용카드" }, R = [["날짜", "내역", "메모", "결제", "예상 (€)", "사용 (€)", "사용 (원)"].map((h) => [h, 2])], days = cashDays(), round = (n) => Math.round(n * 100) / 100;
     const line = (d, n, m, p, e, a) => { const r = R.length + 1; R.push([chipLabel(d), n, m, W[p], [e, 3], [a === "" ? "" : num(a), 3], [{ f: `F${r}*요약!$B$3`, v: num(a) * fx.rate }, 4]]); };
     days.forEach((d) => { CASH[d.id].forEach((r) => line(d, r.n, r.m || "", payOf(d.id, r), expOf(d.id, r), cash.a[d.id + "." + r.id] || "")); (cash.x[d.id] || []).filter((r) => r.n || r.a).forEach((r) => line(d, r.n || "(이름 없음)", "직접 추가", payX(r), 0, r.a || "")); });
-    const N = R.length, T = cashSum(), Q = [[["이탈리아 여행 가계부", 1]], [["3명 합계 · 내보낸 날 " + new Date().toLocaleDateString("ko-KR") + " · 환율(B3)을 고치면 원화가 모두 다시 계산됩니다", 9]], [["1유로", 5], [fx.rate, 8]], [], ["날짜", "현금 예상", "현금 사용", "카드 예상", "카드 사용", "전체 예상", "전체 사용", "남음(+)·초과(−)", "전체 사용 (원)"].map((h) => [h, 2])];
+    const N = R.length, T = cashSum(), Q = [[["이탈리아 여행 가계부", 1]], [["3명 합계 · 내보낸 날 " + new Date().toLocaleDateString("ko-KR") + " · 환율(B3)을 고치면 원화가 모두 다시 계산됩니다", 9]], [["1유로", 5], [fx.rate, 8]], [], ["날짜", "현금 예상", "현금 사용", "체크카드 예상", "체크카드 사용", "신용카드 예상", "신용카드 사용", "전체 예상", "전체 사용", "남음(+)·초과(−)", "전체 사용 (원)"].map((h) => [h, 2])];
     days.forEach((d) => {
       const r = Q.length + 1, sf = (c, p) => `SUMIFS(내역!$${c}$2:$${c}$${N},내역!$A$2:$A$${N},$A${r},내역!$D$2:$D$${N},"${p}")`, e = sumE(d.id), a = sumA(d.id);
-      Q.push([chipLabel(d), [{ f: sf("E", "현금"), v: round(sumE(d.id, "m")) }, 3], [{ f: sf("F", "현금"), v: round(sumA(d.id, "m")) }, 3], [{ f: sf("E", "카드"), v: round(sumE(d.id, "c")) }, 3], [{ f: sf("F", "카드"), v: round(sumA(d.id, "c")) }, 3], [{ f: `B${r}+D${r}`, v: round(e) }, 3], [{ f: `C${r}+E${r}`, v: round(a) }, 3], [{ f: `F${r}-G${r}`, v: round(e - a) }, 3], [{ f: `G${r}*$B$3`, v: a * fx.rate }, 4]]);
+      Q.push([chipLabel(d), ...PW.flatMap((w) => [[{ f: sf("E", W[w]), v: round(sumE(d.id, w)) }, 3], [{ f: sf("F", W[w]), v: round(sumA(d.id, w)) }, 3]]), [{ f: `B${r}+D${r}+F${r}`, v: round(e) }, 3], [{ f: `C${r}+E${r}+G${r}`, v: round(a) }, 3], [{ f: `H${r}-I${r}`, v: round(e - a) }, 3], [{ f: `I${r}*$B$3`, v: a * fx.rate }, 4]]);
     });
-    const z = Q.length, s = z + 1, tot = [T.me, T.ma, T.ce, T.ca, T.te, T.ta, T.te - T.ta, T.ta * fx.rate];
-    Q.push([["합계", 5], ...tot.map((v, i) => [{ f: `SUM(${"BCDEFGHI"[i]}6:${"BCDEFGHI"[i]}${z})`, v: i < 7 ? round(v) : v }, i < 7 ? 6 : 7])], []);
+    const z = Q.length, s = z + 1, tot = [T.me, T.ma, T.ce, T.ca, T.re, T.ra, T.te, T.ta, T.te - T.ta, T.ta * fx.rate];
+    Q.push([["합계", 5], ...tot.map((v, i) => [{ f: `SUM(${"BCDEFGHIJK"[i]}6:${"BCDEFGHIJK"[i]}${z})`, v: i < 9 ? round(v) : v }, i < 9 ? 6 : 7])], []);
     const p0 = Q.length + 2; Q.push([["준비한 현금", 2], ["금액 (€)", 2]]); cash.prep.forEach((r) => Q.push([r.n || "(이름 없음)", [num(r.a), 3]]));
     Q.push([["현금으로 쓴 돈", 0], [{ f: `C${s}`, v: round(T.ma) }, 3]]); const u = Q.length; Q.push([["남은 현금", 5], [{ f: `SUM(B${p0}:B${u - 1})-B${u}`, v: round(T.left) }, 6]]);
-    return xlsx([{ name: "요약", rows: Q, w: [20, 13, 13, 13, 13, 13, 13, 17, 17] }, { name: "내역", rows: R, w: [12, 44, 46, 8, 12, 12, 14], freeze: 1, filter: `A1:G${N}` }]);
+    return xlsx([{ name: "요약", rows: Q, w: [20, 13, 13, 15, 15, 15, 15, 13, 13, 17, 17] }, { name: "내역", rows: R, w: [12, 44, 46, 11, 12, 12, 14], freeze: 1, filter: `A1:G${N}` }]);
   }
   async function cashExcel(btn) {
     const t = new Date(), name = `이탈리아_가계부_${t.getFullYear()}${String(t.getMonth() + 1).padStart(2, "0")}${String(t.getDate()).padStart(2, "0")}.xlsx`, blob = cashBook(), say = (m) => { btn.textContent = m; setTimeout(() => { btn.textContent = "📊 엑셀 파일로 내보내기"; }, 4000); };
