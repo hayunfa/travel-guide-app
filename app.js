@@ -337,6 +337,9 @@
 
   // ---------------- 가계부 (현금 + 카드) ----------------
   const CASH = window.TRIP_CASH || {}, cash = Object.assign({ prep: [{ n: "한국에서 환전", a: "" }], e: {}, a: {}, x: {}, p: {} }, store.get("cash", {}));
+  // 줄 구성이 바뀌면(예: 택시 3번 → 한 번씩) 예전 줄에 적어 둔 실제 금액은 '직접 추가한 줄'로 옮겨 잃어버리지 않게 한다
+  const OLD = { "day2.taxi": "택시 (전에 적은 금액)", "day3.metro": "지하철 (전에 적은 금액)", "day4.move": "택시·버스 (전에 적은 금액)", "day5.metro": "지하철 (전에 적은 금액)", "day6.metro": "지하철 (전에 적은 금액)" };
+  Object.keys(OLD).forEach((k) => { const d = k.split(".")[0]; if (cash.a[k]) (cash.x[d] = cash.x[d] || []).push({ n: OLD[k], a: cash.a[k], p: cash.p[k] || "c" }); const had = k in cash.a || k in cash.e || k in cash.p; delete cash.a[k]; delete cash.e[k]; delete cash.p[k]; if (had) store.set("cash", cash); });
   const num = (v) => { const n = parseFloat(String(v == null ? "" : v).replace(/\s/g, "").replace(",", ".")); return isNaN(n) ? 0 : n; };
   const eur = (n) => "€" + (Math.round(n * 100) / 100).toLocaleString("ko-KR", { maximumFractionDigits: 2 }), won = (n) => fmt(Math.round(n * fx.rate)) + "원";
   const cashDays = () => DAYS.filter((d) => CASH[d.id]);
@@ -363,7 +366,7 @@
       (cash.x[d.id] || []).map((r, i) => `<tr class="x"><td colspan="2"><div><button class="del" data-del="${d.id}.${i}" aria-label="이 줄 지우기">${XB}</button><input type="text" data-k="xn.${d.id}.${i}" value="${esc(r.n)}" placeholder="내역 입력" aria-label="내역">${payBtn(`x.${d.id}.${i}`, payX(r))}</div></td><td>${inp(`xa.${d.id}.${i}`, r.a, "–", "금액")}</td></tr>`).join("") +
       `</tbody><tfoot>` + [["m", PAY.m], ["c", PAY.c], ["", "합계"]].map(([w, n]) => `<tr class="${w ? "part" : ""}"><td>${n}</td><td data-s="e${w}.${d.id}"></td><td data-s="a${w}.${d.id}"></td></tr>`).join("") + `</tfoot></table><button class="addrow" data-add="${d.id}">＋ 줄 추가</button></div>`).join("");
     h += `<div class="card cashday"><h3>💶 준비한 현금</h3><table><tbody>` + cash.prep.map((r, i) => `<tr class="x"><td><div>${i ? `<button class="del" data-del="prep.${i}" aria-label="이 줄 지우기">${XB}</button>` : ""}<input type="text" data-k="pn.${i}" value="${esc(r.n)}" placeholder="예: 현지 ATM 인출" aria-label="준비 내역"></div></td><td>${inp("pa." + i, r.a, "–", "준비한 금액")}</td></tr>`).join("") + `</tbody></table><button class="addrow" data-add="prep">＋ 줄 추가 (ATM 인출 등)</button></div>`;
-    h += `<div class="card total"><h3>전체 합계</h3><table><tbody>` + [["h", "💶 현금"], ["me", "예상"], ["prep", "준비한 금액"], ["ma", "사용한 금액"], ["left", "남은 현금"], ["h", "💳 카드"], ["ce", "예상"], ["ca", "사용한 금액"], ["h", "현금 + 카드"], ["te", "예상"], ["ta", "사용한 금액"]].map(([k, n]) => k === "h" ? `<tr class="h"><td colspan="2">${n}</td></tr>` : `<tr class="${k === "left" ? k : ""}"><td>${n}</td><td><b data-t="${k}"></b><small data-w="${k}"></small></td></tr>`).join("") + `</tbody></table><p class="sub" id="cashmsg"></p><button id="cashshare">📋 가계부 내용 보내기·복사</button></div>`;
+    h += `<div class="card total"><h3>전체 합계</h3><table><tbody>` + [["h", "💶 현금"], ["me", "예상"], ["prep", "준비한 금액"], ["ma", "사용한 금액"], ["left", "남은 현금"], ["h", "💳 카드"], ["ce", "예상"], ["ca", "사용한 금액"], ["h", "현금 + 카드"], ["te", "예상"], ["ta", "사용한 금액"]].map(([k, n]) => k === "h" ? `<tr class="h"><td colspan="2">${n}</td></tr>` : `<tr class="${k === "left" ? k : ""}"><td>${n}</td><td><b data-t="${k}"></b><small data-w="${k}"></small></td></tr>`).join("") + `</tbody></table><p class="sub" id="cashmsg"></p><button id="cashxls">📊 엑셀 파일로 내보내기</button><button id="cashshare">📋 글로 보내기·복사</button><p class="sub">엑셀 파일을 카카오톡 ‘나와의 채팅’이나 메일로 보내면 PC에서 열 수 있어요. 여행 중에도 가끔 내보내 두면 휴대폰을 잃어버려도 기록이 남습니다.</p></div>`;
     $("#cash").innerHTML = h; cashSum();
   }
   function cashSum() {
@@ -390,11 +393,55 @@
     const pay = e.target.closest("[data-pay]");
     if (pay) { const [a, b, i] = pay.dataset.pay.split("."), p = pay.classList.contains("m") ? "c" : "m"; if (a === "x") cash.x[b][i].p = p; else cash.p[a + "." + b] = p; cashSave(); pay.outerHTML = payBtn(pay.dataset.pay, p); cashSum(); }
     if (del) { const [d, i] = del.dataset.del.split("."), L = d === "prep" ? cash.prep : cash.x[d]; if ((L[i].n || L[i].a) && !confirm(`'${L[i].n || "이 줄"}' 줄을 지울까요?`)) return; L.splice(i, 1); cashSave(); renderCash(); }
+    if (e.target.id === "cashxls") return cashExcel(e.target);
     if (e.target.id === "cashshare") {
       const T = cashSum(), t = ["여행 가계부"].concat(cashDays().map((d) => [`\n[${chipLabel(d)}] 예상 ${eur(sumE(d.id))} / 실제 ${eur(sumA(d.id))}`].concat(CASH[d.id].filter((r) => num(cash.a[d.id + "." + r.id])).map((r) => `- ${r.n}: ${eur(num(cash.a[d.id + "." + r.id]))} (${PAY[payOf(d.id, r)].slice(3)})`), (cash.x[d.id] || []).filter((r) => r.n || r.a).map((r) => `- ${r.n}: ${eur(num(r.a))} (${PAY[payX(r)].slice(3)})`)).join("\n")), [`\n현금: 준비 ${eur(T.prep)} · 사용 ${eur(T.ma)} · 남음 ${eur(T.left)}\n카드: 사용 ${eur(T.ca)}\n전체: 예상 ${eur(T.te)} · 사용 ${eur(T.ta)} (약 ${won(T.ta)})`]).join("\n");
       try { if (navigator.share) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); e.target.textContent = "✅ 복사했어요"; } } catch (x) {}
     }
   });
+  // 가계부 → 엑셀(.xlsx). 외부 도구 없이 휴대폰 안에서 만든다. 셀 종류: 글자 / 숫자 / {f: 수식, v: 계산값}
+  function xlsx(sheets) {
+    const te = new TextEncoder(), X = (s) => esc(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ""), col = (i) => String.fromCharCode(65 + i), head = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n`;
+    const main = "http://schemas.openxmlformats.org/spreadsheetml/2006/main", rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", pk = "http://schemas.openxmlformats.org/package/2006/";
+    const cell = (c, r, i) => { if (c == null) return ""; let [v, s] = Array.isArray(c) ? c : [c, 0]; const a = `r="${col(i)}${r}" s="${s}"`; if (v == null || v === "") return `<c ${a}/>`; if (typeof v === "number") return `<c ${a}><v>${v}</v></c>`; if (v.f) return `<c ${a}><f>${X(v.f)}</f><v>${v.v}</v></c>`; return `<c ${a} t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`; };
+    const F = {
+      "[Content_Types].xml": `<Types xmlns="${pk}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`,
+      "_rels/.rels": `<Relationships xmlns="${pk}relationships"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+      "xl/workbook.xml": `<workbook xmlns="${main}" xmlns:r="${rel}"><sheets>${sheets.map((s, i) => `<sheet name="${X(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`,
+      "xl/_rels/workbook.xml.rels": `<Relationships xmlns="${pk}relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${rel}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId99" Type="${rel}/styles" Target="styles.xml"/></Relationships>`,
+      // 서식: 0 보통 1 제목 2 머리글 3 유로 4 원 5 굵은 글자 6 굵은 유로 7 굵은 원 8 환율 9 회색 설명
+      "xl/styles.xml": `<styleSheet xmlns="${main}"><numFmts count="3"><numFmt numFmtId="170" formatCode="&quot;€&quot;#,##0.00"/><numFmt numFmtId="171" formatCode="#,##0&quot;원&quot;"/><numFmt numFmtId="172" formatCode="#,##0.00&quot;원&quot;"/></numFmts><fonts count="5"><font><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="16"/><color rgb="FF1F3F77"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><name val="맑은 고딕"/></font><font><sz val="10"/><color rgb="FF5B6876"/><name val="맑은 고딕"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F3F77"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE6ECF7"/></patternFill></fill></fills><borders count="2"><border/><border><left/><right/><top/><bottom style="thin"><color rgb="FFD5DCE5"/></bottom></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="10">${[[0, 0, 0, 1], [0, 1, 0, 0], [0, 2, 2, 0], [170, 0, 0, 1], [171, 0, 0, 1], [0, 3, 3, 0], [170, 3, 3, 0], [171, 3, 3, 0], [172, 0, 0, 1], [0, 4, 0, 0]].map(([n, f, l, b]) => `<xf numFmtId="${n}" fontId="${f}" fillId="${l}" borderId="${b}" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>`).join("")}</cellXfs></styleSheet>`,
+    };
+    sheets.forEach((s, n) => { F[`xl/worksheets/sheet${n + 1}.xml`] = `<worksheet xmlns="${main}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0">${s.freeze ? `<pane ySplit="${s.freeze}" topLeftCell="A${s.freeze + 1}" activePane="bottomLeft" state="frozen"/>` : ""}</sheetView></sheetViews><cols>${s.w.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${s.rows.map((r, i) => `<row r="${i + 1}">${r.map((c, j) => cell(c, i + 1, j)).join("")}</row>`).join("")}</sheetData>${s.filter ? `<autoFilter ref="${s.filter}"/>` : ""}<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`; });
+    // 압축 없는 zip 묶음
+    const crcT = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? ((0xedb8 << 16) | 0x8320) ^ (n >>> 1) : n >>> 1; return n >>> 0; }), crc = (b) => { let c = -1; for (const x of b) c = crcT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; };
+    const now = new Date(), tm = (now.getHours() << 11) | (now.getMinutes() << 5), dt = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+    const le = (...p) => { const a = []; p.forEach(([v, n]) => { for (let i = 0; i < n; i++) a.push((v >>> (8 * i)) & 255); }); return new Uint8Array(a); }, parts = [], dir = []; let off = 0;
+    Object.keys(F).forEach((k) => { const nm = te.encode(k), b = te.encode(head + F[k]), h = [[20, 2], [0x800, 2], [0, 2], [tm, 2], [dt, 2], [crc(b), 4], [b.length, 4], [b.length, 4], [nm.length, 2], [0, 2]], l = le([0x4b50, 2], [0x0403, 2], ...h); parts.push(l, nm, b); dir.push(le([0x4b50, 2], [0x0201, 2], [20, 2], ...h, [0, 2], [0, 2], [0, 2], [0, 4], [off, 4]), nm); off += l.length + nm.length + b.length; });
+    const dl = dir.reduce((s, b) => s + b.length, 0), cnt = Object.keys(F).length;
+    return new Blob([...parts, ...dir, le([0x4b50, 2], [0x0605, 2], [0, 2], [0, 2], [cnt, 2], [cnt, 2], [dl, 4], [off, 4], [0, 2])], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  }
+  function cashBook() {
+    const W = { m: "현금", c: "카드" }, R = [["날짜", "내역", "메모", "결제", "예상 (€)", "사용 (€)", "사용 (원)"].map((h) => [h, 2])], days = cashDays(), round = (n) => Math.round(n * 100) / 100;
+    const line = (d, n, m, p, e, a) => { const r = R.length + 1; R.push([chipLabel(d), n, m, W[p], [e, 3], [a === "" ? "" : num(a), 3], [{ f: `F${r}*요약!$B$3`, v: num(a) * fx.rate }, 4]]); };
+    days.forEach((d) => { CASH[d.id].forEach((r) => line(d, r.n, r.m || "", payOf(d.id, r), expOf(d.id, r), cash.a[d.id + "." + r.id] || "")); (cash.x[d.id] || []).filter((r) => r.n || r.a).forEach((r) => line(d, r.n || "(이름 없음)", "직접 추가", payX(r), 0, r.a || "")); });
+    const N = R.length, T = cashSum(), Q = [[["이탈리아 여행 가계부", 1]], [["3명 합계 · 내보낸 날 " + new Date().toLocaleDateString("ko-KR") + " · 환율(B3)을 고치면 원화가 모두 다시 계산됩니다", 9]], [["1유로", 5], [fx.rate, 8]], [], ["날짜", "현금 예상", "현금 사용", "카드 예상", "카드 사용", "전체 예상", "전체 사용", "남음(+)·초과(−)", "전체 사용 (원)"].map((h) => [h, 2])];
+    days.forEach((d) => {
+      const r = Q.length + 1, sf = (c, p) => `SUMIFS(내역!$${c}$2:$${c}$${N},내역!$A$2:$A$${N},$A${r},내역!$D$2:$D$${N},"${p}")`, e = sumE(d.id), a = sumA(d.id);
+      Q.push([chipLabel(d), [{ f: sf("E", "현금"), v: round(sumE(d.id, "m")) }, 3], [{ f: sf("F", "현금"), v: round(sumA(d.id, "m")) }, 3], [{ f: sf("E", "카드"), v: round(sumE(d.id, "c")) }, 3], [{ f: sf("F", "카드"), v: round(sumA(d.id, "c")) }, 3], [{ f: `B${r}+D${r}`, v: round(e) }, 3], [{ f: `C${r}+E${r}`, v: round(a) }, 3], [{ f: `F${r}-G${r}`, v: round(e - a) }, 3], [{ f: `G${r}*$B$3`, v: a * fx.rate }, 4]]);
+    });
+    const z = Q.length, s = z + 1, tot = [T.me, T.ma, T.ce, T.ca, T.te, T.ta, T.te - T.ta, T.ta * fx.rate];
+    Q.push([["합계", 5], ...tot.map((v, i) => [{ f: `SUM(${"BCDEFGHI"[i]}6:${"BCDEFGHI"[i]}${z})`, v: i < 7 ? round(v) : v }, i < 7 ? 6 : 7])], []);
+    const p0 = Q.length + 2; Q.push([["준비한 현금", 2], ["금액 (€)", 2]]); cash.prep.forEach((r) => Q.push([r.n || "(이름 없음)", [num(r.a), 3]]));
+    Q.push([["현금으로 쓴 돈", 0], [{ f: `C${s}`, v: round(T.ma) }, 3]]); const u = Q.length; Q.push([["남은 현금", 5], [{ f: `SUM(B${p0}:B${u - 1})-B${u}`, v: round(T.left) }, 6]]);
+    return xlsx([{ name: "요약", rows: Q, w: [20, 13, 13, 13, 13, 13, 13, 17, 17] }, { name: "내역", rows: R, w: [12, 44, 46, 8, 12, 12, 14], freeze: 1, filter: `A1:G${N}` }]);
+  }
+  async function cashExcel(btn) {
+    const t = new Date(), name = `이탈리아_가계부_${t.getFullYear()}${String(t.getMonth() + 1).padStart(2, "0")}${String(t.getDate()).padStart(2, "0")}.xlsx`, blob = cashBook(), say = (m) => { btn.textContent = m; setTimeout(() => { btn.textContent = "📊 엑셀 파일로 내보내기"; }, 4000); };
+    const file = new File([blob], name, { type: blob.type });
+    if (matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return say("✅ 보냈어요"); } catch (x) { if (x.name === "AbortError") return; } }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); say("✅ 다운로드 폴더에 저장했어요");
+  }
   function cashJump(id) { const c = id && $("#c-" + id); if (c) window.scrollTo(0, Math.max(0, c.getBoundingClientRect().top + scrollY - $(".top").offsetHeight - 6)); }
 
   // ---------------- 비상 ----------------

@@ -218,6 +218,11 @@ table.sos tr.hot a{background:var(--hot);border-color:var(--hot);color:#fff}
 body:not(.moved) #daytabs,body:not(.moved) #guidetabs,body:not(.moved) #talktabs{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .tabbar{background:#fffffff0}
 
+/* 12/20 의견 반영: 듣기 단추는 밝은 반투명, 비상 강조는 안개 낀 바다색 */
+.hear{background:#ffffff52;border-color:#ffffffc9;color:#fff;font-weight:700;text-shadow:0 1px 4px #0b1c2cd9,0 0 2px #0b1c2c99;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+table.sos tr.hot a{background:#35546e;border-color:#35546e;color:#fff}
+#cashxls{width:100%;background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;padding:13px;margin-bottom:8px}
+
 body.locked .built,body.locked main,body.locked .tabbar,body.locked .status{display:none}
 #lock{max-width:340px;margin:16vh auto;padding:0 20px;text-align:center}
 #lock[hidden]{display:none}
