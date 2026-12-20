@@ -36,7 +36,7 @@
     target.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => onPick(b.dataset.id)));
     const on = target.querySelector(".on"); if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
   }
-  const HERO = { day1: "g_trevi", day2: "g_colo_out", day3: "w_sanpietro", day4: "w_michel", day5: "g_duomo_mi", day6: "g_terrazze", day7: "w_farnese" };
+  const HERO = { day1: "h_fco", day2: "g_colo_out", day3: "w_sanpietro", day4: "w_michel", day5: "g_duomo_mi", day6: "g_terrazze", day7: "h_icn" };
   const icon = (v) => $(`.tabbar [data-v="${v}"] svg`).outerHTML;
   function renderDay(id) {
     store.set("day", id);

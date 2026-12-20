@@ -1,5 +1,7 @@
 # Photo credits (Wikimedia Commons)
 
+- img/h_fco.jpg: [CAPTAIN RAJU](https://commons.wikimedia.org/wiki/File:Aeroporto_di_Roma-Fiumicino_in_2021.02.jpg) · CC BY-SA 4.0
+- img/h_icn.jpg: [Choikwangmo25](https://commons.wikimedia.org/wiki/File:2025-10-14_17.34.10_Incheon_International_Airport.jpg) · CC0
 - img/w_cipro.jpg: [Blackcat](https://commons.wikimedia.org/wiki/File:Roma_-_Stazione_metro_A_Cipro_ingresso.jpg) · CC BY-SA 4.0
 - img/g_colo_out.jpg: [FeaturedPics](https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg) · CC BY-SA 4.0
 - img/g_colo_arena.jpg: [SRP1998](https://commons.wikimedia.org/wiki/File:Rome_-_Colosseum_hypogeum.jpg) · CC BY 4.0
