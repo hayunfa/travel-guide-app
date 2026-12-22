@@ -259,7 +259,7 @@
   }
 
   // ---------------- 티켓: 암호화된 묶음 파일을 열어 이 휴대폰(IndexedDB)에만 저장. 서버에는 올리지 않는다 ----------------
-  const TD = { pack: null, mine: [] }; let tkc = null, tki = 0, tkfull = false, lockw = null;
+  const TD = { pack: null, mine: [] }; let tkc = null, tki = 0, lockw = null;
   const db = () => new Promise((ok, no) => { const r = indexedDB.open("it27-tix", 1); r.onupgradeneeded = () => r.result.createObjectStore("s"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
   const dbDo = async (m, f) => { const d = await db(); return new Promise((ok, no) => { const t = d.transaction("s", m), q = f(t.objectStore("s")); t.oncomplete = () => { d.close(); ok(q && q.result); }; t.onerror = t.onabort = () => { d.close(); no(t.error); }; }); };
   async function tixSave(k) { await dbDo("readwrite", (s) => s.put(TD[k], k)); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); tixDraw(); }
@@ -293,17 +293,16 @@
   const shrink = async (f) => { const u = URL.createObjectURL(f), i = new Image(); i.src = u; await i.decode(); const z = Math.min(1, 2400 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(i.naturalWidth * z); c.height = Math.round(i.naturalHeight * z); const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); return c.toDataURL("image/jpeg", 0.9); };
   async function awake(on) { try { if (on && navigator.wakeLock) { lockw = await navigator.wakeLock.request("screen"); if (tk.hidden) awake(false); } else if (!on && lockw) { const w = lockw; lockw = null; await w.release(); } } catch (e) {} }
   function drawTk() {
-    const p = tkc.p[tki], im = $("#tk-i"); im.classList.remove("zoom"); im.src = tkfull || !p.cut ? p.full : p.cut;
+    const p = tkc.p[tki], im = $("#tk-i"); im.classList.remove("zoom"); im.src = p.full;
     $("#tk-p").innerHTML = tkc.p.length > 1 ? tkc.p.map((x, i) => `<button data-i="${i}" class="${i === tki ? "on" : ""}">${esc(x.n)}</button>`).join("") : "";
-    $("#tk-f").hidden = !p.cut; $("#tk-f").textContent = tkfull ? "🔍 QR 부분만 크게" : "📄 전체 보기";
   }
   function initTix() {
     document.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-tk]"); if (!b) return; tkc = tixAll()[+b.dataset.tk]; tki = 0; tkfull = false;
+      const b = e.target.closest("[data-tk]"); if (!b) return; tkc = tixAll()[+b.dataset.tk]; tki = 0;
       $("#tk-t").textContent = tkc.t; $("#tk-m").textContent = tkc.m || ""; drawTk(); tk.hidden = false; document.body.style.overflow = "hidden"; history.pushState({ box: 1 }, ""); awake(true);
     });
     $("#tk-p").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { tki = +b.dataset.i; drawTk(); } });
-    $("#tk-f").addEventListener("click", () => { tkfull = !tkfull; drawTk(); }); $("#tk-x").addEventListener("click", () => closePop()); $("#tk-i").addEventListener("click", (e) => e.target.classList.toggle("zoom"));
+    $("#tk-x").addEventListener("click", () => closePop()); $("#tk-i").addEventListener("click", (e) => e.target.classList.toggle("zoom"));
     $("#tix").addEventListener("click", async (e) => {
       const q = (s) => e.target.closest(s);
       if (q("[data-tixopen]")) $("#tixfile").click(); else if (q("[data-tiximg]")) $("#tiximg").click();
