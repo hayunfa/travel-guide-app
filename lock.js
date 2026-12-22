@@ -10,6 +10,7 @@
     const js = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: un(E.iv) }, k, un(E.ct)));
     try { localStorage.setItem(KEY, code); } catch (e) {}
     const run = (f) => { const s = document.createElement("script"); f(s); document.body.appendChild(s); };
+    window.TRIP_KEY = k;                                  // 전체 일정표(plan/plan.bin)를 열 때 씀
     run((s) => { s.textContent = js; });
     try { localStorage.setItem("it27.title", JSON.stringify(window.TRIP_TITLE)); } catch (e) {}
     document.title = document.querySelector("h1").textContent = window.TRIP_TITLE;

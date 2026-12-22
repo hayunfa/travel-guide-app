@@ -236,6 +236,12 @@ table.sos tr.hot a{background:#35546e;border-color:#35546e;color:#fff}
 .fpick span{flex:1;min-width:0}.fpick b{display:block;font-size:15px}.fpick small{color:var(--mut,#5c6b7b)}.fpick i{font-style:normal;color:var(--acc)}
 .fmap{scroll-margin-top:70px}
 
+/* 전체 일정표 */
+.planbtn{display:block;width:100%;margin:0 0 10px;padding:12px 14px;border:1px solid #9db3d0;border-radius:14px;background:#fff;color:#1f3f77;font:inherit;font-weight:700;text-align:left;cursor:pointer}.planbtn small{display:block;font-weight:400;color:var(--muted);font-size:13px}.planbtn[hidden]{display:none}
+#pv{position:fixed;inset:0;z-index:106;background:#fff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}#pv[hidden]{display:none}
+.pvhead{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid #d5dce5}.pvhead b{font-size:17px;color:#1f3f77}.pvhead span{flex:1;font-size:13px;color:var(--muted)}
+#pv-f{flex:1;width:100%;border:0;background:#fff}
+
 body.locked .built,body.locked main,body.locked .tabbar,body.locked .status{display:none}
 #lock{max-width:340px;margin:16vh auto;padding:0 20px;text-align:center;word-break:keep-all;font-size:18px}
 #lock[hidden]{display:none}

@@ -60,7 +60,27 @@
     if ($("#toguide")) $("#toguide").addEventListener("click", () => { store.set("gday", d.id); renderGuide(); show("guide"); });
   }
   // ---------------- 사진 크게 보기(팝업) ----------------
-  const box = $("#box"), tk = $("#tk");
+  const box = $("#box"), tk = $("#tk"), pv = $("#pv");
+  // ---------------- 전체 일정표: 암호화된 plan/plan.bin 을 풀어 앱 안에서 보여 준다 (오프라인 저장 때 함께 저장됨) ----------------
+  let planURL = "";
+  const PLAN = window.TRIP_PLAN, pbtn = $("#planbtn");
+  if (PLAN && window.TRIP_KEY) { pbtn.hidden = false; pbtn.innerHTML = `📋 전체 일정표 보기 <small>${esc(PLAN.d)} 갱신 · 식당·준비물 포함</small>`; }
+  pbtn.addEventListener("click", async () => {
+    const t0 = pbtn.innerHTML; pbtn.disabled = true; pbtn.innerHTML = "⏳ 일정표 여는 중…";
+    try {
+      if (!planURL) {
+        const r = await fetch(PLAN.f); if (!r.ok) throw 0;
+        const b = new Uint8Array(await r.arrayBuffer());
+        const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, window.TRIP_KEY, b.slice(12));
+        planURL = URL.createObjectURL(new Blob([pt], { type: "text/html" }));
+      }
+      if ($("#pv-f").src !== planURL) $("#pv-f").src = planURL;
+      $("#pv-d").textContent = PLAN.d + " 갱신";
+      pv.hidden = false; document.body.style.overflow = "hidden"; history.pushState({ box: 1 }, "");
+    } catch (e) { alert(navigator.onLine ? "일정표를 열지 못했어요. 잠시 뒤 다시 눌러 주세요." : "이 휴대폰에 아직 저장되지 않았어요. 와이파이에서 위쪽 ‘오프라인 저장’을 먼저 눌러 주세요."); }
+    finally { pbtn.disabled = false; pbtn.innerHTML = t0; }
+  });
+  $("#pv-x").addEventListener("click", () => closePop());
   function openPhoto(src, cap) {
     const im = $("#box-img"); im.classList.remove("zoom"); im.src = src; im.alt = cap;
     $("#box-cap").innerHTML = esc(cap);
@@ -68,8 +88,8 @@
     history.pushState({ box: 1 }, "");            // 휴대폰 '뒤로' 버튼으로도 닫히게
   }
   // 팝업 공통: 닫기 단추·바깥 누르기·Esc·휴대폰 '뒤로' 모두 같은 길로 닫힌다
-  function hideAll() { box.hidden = true; say.hidden = true; big.hidden = true; tk.hidden = true; awake(false); document.body.style.overflow = ""; stopSay(); }
-  function closePop() { if (box.hidden && say.hidden && big.hidden && tk.hidden) return; hideAll(); if (history.state && history.state.box) history.back(); }
+  function hideAll() { pv.hidden = true; box.hidden = true; say.hidden = true; big.hidden = true; tk.hidden = true; awake(false); document.body.style.overflow = ""; stopSay(); }
+  function closePop() { if (pv.hidden && box.hidden && say.hidden && big.hidden && tk.hidden) return; hideAll(); if (history.state && history.state.box) history.back(); }
   window.addEventListener("popstate", hideAll);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePop(); });
   box.addEventListener("click", (e) => { if (e.target.id === "box-img") e.target.classList.toggle("zoom"); else if (!e.target.closest("#box-cap")) closePop(); });
