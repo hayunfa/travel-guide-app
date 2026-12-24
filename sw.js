@@ -1,5 +1,5 @@
 /* 서비스워커: 앱 파일은 바로 저장. 사진·소리·지도는 app.js 가 it27-media 에 저장하고 여기서 꺼내 준다. 저장 구역 밖 지도는 본 것만 저장 */
-importScripts("data/precache.js?v=d6e1fd8136"); // v 는 build_data.py 가 버전으로 바꿈 (브라우저가 예전 목록을 쓰지 않게)
+importScripts("data/precache.js?v=9af5b71568"); // v 는 build_data.py 가 버전으로 바꿈 (브라우저가 예전 목록을 쓰지 않게)
 const APP = "it27-app-" + self.PRECACHE_VERSION;
 const MEDIA = "it27-media", TILES = "it27-tiles2";
 const TILE_MAX = 600;
