@@ -242,6 +242,18 @@ table.sos tr.hot a{background:#35546e;border-color:#35546e;color:#fff}
 .pvhead{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid #d5dce5}.pvhead b{font-size:17px;color:#1f3f77}.pvhead span{flex:1;font-size:13px;color:var(--muted)}
 #pv-f{flex:1;width:100%;border:0;background:#fff}
 
+/* 식당 후보 팝업 (상세 일정의 '상세 보기') */
+#ml{position:fixed;inset:0;z-index:90;padding:calc(14px + env(safe-area-inset-top,0px)) 12px calc(14px + var(--safe-b));display:flex;align-items:center;justify-content:center;background:#0003}#ml[hidden]{display:none}
+#ml .panel{width:100%;max-width:640px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:18px;padding:0 16px;background:#fff;color:#14232b;box-shadow:0 8px 40px #0008}
+#ml-b{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0 -16px;padding:4px 12px 16px;border-top:1px solid #0002}
+#ml-b table{width:100%;border-collapse:collapse;display:block}#ml-b tbody{display:block}
+#ml-b tr{display:block;padding:10px 4px;border-bottom:1px solid #d9e1ea}#ml-b tr:first-child{display:none}#ml-b tr:last-child{border-bottom:0}
+#ml-b td{display:block;padding:2px 4px;font-size:15px;line-height:1.5}#ml-b td:first-child{color:#4a5d66;font-size:13.5px}#ml-b td:first-child br{display:none}
+#ml-b td:nth-child(2){font-size:16.5px}#ml-b td:nth-child(3){font-weight:700}#ml-b td.cost{color:#7a2e10}#ml-b td.cost br{display:none}#ml-b td.cost .sub{margin-left:6px}
+#ml-b .sub{color:#4a5d66;font-size:13px}#ml-b .lk{display:none}#ml-b .tg{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;margin-left:4px;background:#eef2f6}
+#ml-b .tg.need{background:#fde8e1;color:#9a3412}#ml-b .tg.done{background:#dcfce7;color:#166534}#ml-b .tg.fx{background:#e0e7ff;color:#3730a3}
+a.mealpop{font-weight:700;white-space:nowrap}
+
 body.locked .built,body.locked main,body.locked .tabbar,body.locked .status{display:none}
 #lock{max-width:340px;margin:16vh auto;padding:0 20px;text-align:center;word-break:keep-all;font-size:18px}
 #lock[hidden]{display:none}

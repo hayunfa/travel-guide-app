@@ -60,7 +60,7 @@
     if ($("#toguide")) $("#toguide").addEventListener("click", () => { store.set("gday", d.id); renderGuide(); show("guide"); });
   }
   // ---------------- 사진 크게 보기(팝업) ----------------
-  const box = $("#box"), tk = $("#tk"), pv = $("#pv");
+  const box = $("#box"), tk = $("#tk"), pv = $("#pv"), ml = $("#ml");
   // ---------------- 전체 일정표: 암호화된 plan/plan.bin 을 풀어 앱 안에서 보여 준다 (오프라인 저장 때 함께 저장됨) ----------------
   let planURL = "";
   const PLAN = window.TRIP_PLAN, pbtn = $("#planbtn");
@@ -88,14 +88,17 @@
     history.pushState({ box: 1 }, "");            // 휴대폰 '뒤로' 버튼으로도 닫히게
   }
   // 팝업 공통: 닫기 단추·바깥 누르기·Esc·휴대폰 '뒤로' 모두 같은 길로 닫힌다
-  function hideAll() { pv.hidden = true; box.hidden = true; say.hidden = true; big.hidden = true; tk.hidden = true; awake(false); document.body.style.overflow = ""; stopSay(); }
-  function closePop() { if (pv.hidden && box.hidden && say.hidden && big.hidden && tk.hidden) return; hideAll(); if (history.state && history.state.box) history.back(); }
+  function hideAll() { ml.hidden = true; pv.hidden = true; box.hidden = true; say.hidden = true; big.hidden = true; tk.hidden = true; awake(false); document.body.style.overflow = ""; stopSay(); }
+  function closePop() { if (ml.hidden && pv.hidden && box.hidden && say.hidden && big.hidden && tk.hidden) return; hideAll(); if (history.state && history.state.box) history.back(); }
   window.addEventListener("popstate", hideAll);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePop(); });
   box.addEventListener("click", (e) => { if (e.target.id === "box-img") e.target.classList.toggle("zoom"); else if (!e.target.closest("#box-cap")) closePop(); });
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a.ph"); if (a) { e.preventDefault(); openPhoto(`img/w_${a.dataset.p}.jpg`, (window.TRIP_WAY || {})[a.dataset.p] || ""); }
+    const m = e.target.closest("a.mealpop"), M = m && (window.TRIP_MEALS || {})[m.dataset.k];
+    if (m) { e.preventDefault(); if (M) { $("#ml-t").textContent = M.t; $("#ml-b").innerHTML = M.h; $("#ml-b").scrollTop = 0; ml.hidden = false; document.body.style.overflow = "hidden"; history.pushState({ box: 1 }, ""); } }
   });
+  ml.addEventListener("click", (e) => { if (e.target === ml || e.target.closest("#ml-x")) closePop(); });
 
   // ---------------- 지도 (한글 이름 · 세 도시는 앱에 저장된 지도) ----------------
   let map, marks = [], me;
