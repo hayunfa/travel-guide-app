@@ -273,21 +273,30 @@
   ["play", "pause", "ended", "error"].forEach((n) => au.addEventListener(n, mark));
   ["timeupdate", "loadedmetadata"].forEach((n) => au.addEventListener(n, tick));
   const play = () => { au.playbackRate = au.defaultPlaybackRate = speed; au.play().catch(mark); };
-  function stopSay() { if (!au.paused) au.pause(); item = null; document.body.classList.remove("saying"); }
+  let sayT = 0, skT = 0;
+  // 작가·연도 줄에 닿으면 설명으로 건너뜀 (정확히 그 시각에 맞춰 예약)
+  function skipGuard() {
+    clearTimeout(skT); const k = item && item.skip; if (!k || au.paused) return; const c = au.currentTime;
+    if (c >= k[0] - 0.08 && c < k[1] - 0.1) au.currentTime = k[1];
+    else if (c < k[0]) skT = setTimeout(skipGuard, Math.max(20, (k[0] - c) / (au.playbackRate || 1) * 1000 - 60));
+  }
+  ["playing", "seeked", "ratechange"].forEach((n) => au.addEventListener(n, skipGuard));
+  function stopSay() { clearTimeout(sayT); clearTimeout(skT); if (!au.paused) au.pause(); item = null; document.body.classList.remove("saying"); }
   function openSay(it) {
     pa.pause(); lit(""); item = it; $("#say-t").textContent = it.title; $("#say-s").textContent = it.sub;
     $("#say-b").innerHTML = (it.away ? `<p class="awaybox">⚠ ${esc(it.away)}</p>` : "") + (it.room ? `<p class="roomline">📍 ${esc(it.room)}</p>` : "") + `<div class="txt">${segs(it.text, "t", it.id)}</div><p class="src">근거: ${esc(it.src)}</p>` +
       (it.pro ? `<div class="pro"><h4>🎓 전공자의 설명</h4><div class="txt">${segs(it.pro, "p", it.id)}</div><p class="src">근거: ${esc(it.prosrc)}</p></div>` : "");
     nowEl = null; sayOp(store.get("sayop", 82)); document.body.classList.add("saying");
     say.hidden = false; $("#say-b").scrollTop = 0; document.body.style.overflow = "hidden"; history.pushState({ box: 1 }, "");
-    // 제목·작가·연도는 건너뛰고 설명(또는 '여기 없을 수 있어요' 안내)부터
-    const st = ((window.TRIP_MARKS || {})[it.id] || []).filter((m) => m[1] !== "p").reduce((a, m) => Math.min(a, m[0]), 1e9); it.start = st < 1e9 ? Math.max(0, st - 0.15) : 0;
+    // 제목은 읽고, 작가·연도 줄('s')은 건너뛰어 설명(또는 '여기 없을 수 있어요' 안내)으로
+    const MK = (window.TRIP_MARKS || {})[it.id] || [], st = MK.filter((m) => m[1] === "a" || m[1] === "t").reduce((a, m) => Math.min(a, m[0]), 1e9), ss = MK.find((m) => m[1] === "s");
+    it.start = 0; it.skip = ss && st < 1e9 && st > ss[0] ? [ss[0], Math.max(ss[0], st - 0.15)] : null;
     au.src = `audio/${it.id}.mp3`; if (it.start) au.addEventListener("loadedmetadata", () => { if (item === it && au.currentTime < it.start) au.currentTime = it.start; }, { once: true });
-    tick(); play(); mark();
+    tick(); mark(); clearTimeout(sayT); sayT = setTimeout(() => { if (item === it && !say.hidden && au.paused) play(); }, 1000);   // 창이 뜨고 1초 뒤 시작
   }
-  $("#say-p").addEventListener("click", () => { if (au.paused) { if (au.ended && item && item.start) au.currentTime = item.start; play(); } else au.pause(); });
+  $("#say-p").addEventListener("click", () => { clearTimeout(sayT); if (au.paused) { if (au.ended && item && item.start) au.currentTime = item.start; play(); } else au.pause(); });
   $("#say-o").addEventListener("input", (e) => { sayOp(e.target.value); store.set("sayop", +e.target.value); });
-  $("#say-b").addEventListener("click", (e) => { const x = e.target.closest(".sx"); if (!x || !au.src) return; au.currentTime = +x.dataset.t; if (au.paused) play(); tick(); });
+  $("#say-b").addEventListener("click", (e) => { const x = e.target.closest(".sx"); if (!x || !au.src) return; clearTimeout(sayT); au.currentTime = +x.dataset.t; if (au.paused) play(); tick(); });
   $("#say-bar").addEventListener("input", (e) => { if (au.duration) au.currentTime = e.target.value / 1000 * au.duration; });
   say.addEventListener("click", (e) => { if (e.target === say || e.target.closest("#say-x")) closePop(); });
   function renderSpeeds() {
