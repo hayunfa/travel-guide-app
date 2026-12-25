@@ -292,7 +292,7 @@
     const MK = (window.TRIP_MARKS || {})[it.id] || [], st = MK.filter((m) => m[1] === "a" || m[1] === "t").reduce((a, m) => Math.min(a, m[0]), 1e9), ss = MK.find((m) => m[1] === "s");
     it.start = 0; it.skip = ss && st < 1e9 && st > ss[0] ? [ss[0], Math.max(ss[0], st - 0.15)] : null;
     au.src = `audio/${it.id}.mp3`; if (it.start) au.addEventListener("loadedmetadata", () => { if (item === it && au.currentTime < it.start) au.currentTime = it.start; }, { once: true });
-    tick(); mark(); clearTimeout(sayT); sayT = setTimeout(() => { if (item === it && !say.hidden && au.paused) play(); }, 1000);   // 창이 뜨고 1초 뒤 시작
+    tick(); clearTimeout(sayT); play(); mark();
   }
   $("#say-p").addEventListener("click", () => { clearTimeout(sayT); if (au.paused) { if (au.ended && item && item.start) au.currentTime = item.start; play(); } else au.pause(); });
   $("#say-o").addEventListener("input", (e) => { sayOp(e.target.value); store.set("sayop", +e.target.value); });
