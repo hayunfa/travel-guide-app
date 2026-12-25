@@ -269,7 +269,7 @@
     return h;
   };
   // 창 투명도 (작품 사진을 보면서 듣기)
-  const sayOp = (v) => { v = Math.max(12, Math.min(95, +v || 82)); $("#say-o").value = v; say.style.setProperty("--sa", v / 100); };
+  const sayOp = (v) => { v = Math.max(12, Math.min(95, +v || 82)); $("#say-o").value = v; say.style.setProperty("--sa", v / 100); say.classList.toggle("clear", v <= 12); };   // 맨 왼쪽 = 글 숨기고 작품만
   ["play", "pause", "ended", "error"].forEach((n) => au.addEventListener(n, mark));
   ["timeupdate", "loadedmetadata"].forEach((n) => au.addEventListener(n, tick));
   const play = () => { au.playbackRate = au.defaultPlaybackRate = speed; au.play().catch(mark); };
