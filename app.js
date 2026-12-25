@@ -194,6 +194,18 @@
     const b = new maplibregl.LngLatBounds(); pts.forEach((p) => b.extend([p.ll[1], p.ll[0]]));
     map.fitBounds(b, { padding: { top: 46, bottom: 34, left: 40, right: 48 }, maxZoom: 16, duration: 0 });
   }
+  // 그날 식당 후보: TRIP_DINE 의 "1/14(목) 점심" 묶음에서
+  const RLL = window.TRIP_REST || {}, SIGN = window.TRIP_SIGN || {}, LC = { "점심": "#2e8b57", "저녁": "#8e44ad", both: "#c0392b" };
+  const DAYOF = { "1/14": "day2", "1/15": "day3", "1/16": "day4", "1/17": "day5", "1/18": "day6" };
+  function restOf(id) {
+    const o = {};
+    (window.TRIP_DINE || []).forEach((g) => {
+      const m = g.g.match(/^(\d+\/\d+)\S*\s*(점심|저녁)?/); if (!m || DAYOF[m[1]] !== id) return; const ml = m[2] || (g.g.includes("저녁") ? "저녁" : "점심");
+      g.r.forEach((r) => { if (!r.k || !RLL[r.k]) return; const x = o[r.k] = o[r.k] || { k: r.k, n: r.n, ml: [], b: false, w: "" };
+        if (!x.ml.includes(ml)) x.ml.push(ml); r.tg.forEach(([c, t]) => { if (c.includes("done")) x.b = true; if (c.includes("wait")) x.w = t; }); });
+    });
+    return Object.values(o);
+  }
   function renderMapDay(id) {
     if (!PL[id]) id = DAYS.findIndex((d) => d.id === id) > 5 ? "day6" : "day1";
     store.set("mapday", id);
@@ -220,8 +232,17 @@
       const pop = new maplibregl.Popup({ offset: 16, maxWidth: "260px" }).setHTML(`<b>${esc(p.name)}</b>${ps.map((x) => `<br>${x.t} ${esc(x.d)}`).join("")}<br>${photoOf(p.name)} <a href="${gdir(p.ll)}" target="_blank" rel="noopener">구글 지도 길찾기</a>`);
       marks.push(new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat([p.ll[1], p.ll[0]]).setPopup(pop).addTo(map));
     });
+    // 식당 (식당 탭의 그날 후보 전부, 웹 일정표 지도와 같은 색)
+    const RS = restOf(id), near = (ll) => { let b = null, bd = 1e9; V.points.forEach((p) => { const d = (p.ll[0] - ll[0]) ** 2 + (p.ll[1] - ll[1]) ** 2; if (d < bd) { bd = d; b = p.r; } }); return b; };
+    RS.forEach((r) => {
+      const ll = RLL[r.k], c = r.ml.length > 1 ? LC.both : (LC[r.ml[0]] || "#7a5c2e"), el = document.createElement("div"); el.className = "mk r" + (r.b ? " b" : "");
+      el.innerHTML = `<span style="background:${c}">🍴</span><em>${esc(r.n.replace(/ \(.*$/, ""))}</em>`;
+      const sg = SIGN[r.k], pop = new maplibregl.Popup({ offset: 14, maxWidth: "264px" }).setHTML(`<div class="rpop">${sg ? `<img src="${sg[0]}" alt="간판" title="사진: ${esc(sg[1] || "")} (구글 지도)">` : ""}<div><b>${esc(r.n)}</b><br>${esc(r.ml.join("·"))}${r.b ? " · <b>예약 완료</b>" : ""}${r.w ? ` · ${esc(r.w)}` : ""}<br><a href="#" class="rest mbtn" data-s="${r.k}">메뉴 보기</a> <a href="${gdir(ll)}" target="_blank" rel="noopener">길찾기</a></div></div>`);
+      marks.push(new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat([ll[1], ll[0]]).setPopup(pop).addTo(map));
+    });
     line = { pts: V.line, color: V.color }; drawLine();
-    fit(V.points.filter((p) => !cur || p.r === cur));
+    const inReg = (p) => !cur || p.r === cur;
+    fit([...V.points.filter(inReg), ...RS.map((r) => ({ ll: RLL[r.k], r: near(RLL[r.k]) })).filter(inReg)]);
     $("#maplist").querySelectorAll("li").forEach((li) => li.addEventListener("click", (e) => { if (e.target.closest("a")) return; const p = V.points[+li.dataset.i]; map.easeTo({ center: [p.ll[1], p.ll[0]], zoom: 16.5 }); $("#map").scrollIntoView({ block: "center", behavior: "smooth" }); }));
   }
 
