@@ -253,6 +253,13 @@ table.sos tr.hot a{background:#35546e;border-color:#35546e;color:#fff}
 #ml-b .sub{color:#4a5d66;font-size:13px}#ml-b .lk{display:none}#ml-b .tg{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;margin-left:4px;background:#eef2f6}
 #ml-b .tg.need{background:#fde8e1;color:#9a3412}#ml-b .tg.done{background:#dcfce7;color:#166534}#ml-b .tg.fx{background:#e0e7ff;color:#3730a3}
 a.mealpop{font-weight:700;white-space:nowrap}
+.mealx{margin-top:8px;border:1px solid #f3d6bd;background:#fff8f1;border-radius:12px;padding:8px 10px 6px;color:#14232b}.mealx .mh{font-weight:700;color:#a85a06;font-size:14px}.mealx .mh span{font-weight:400;color:#7a6a5c;font-size:12.5px}
+.mealx ul{list-style:none;margin:4px 0 2px;padding:0}.mealx li{padding:6px 0;border-top:1px dashed #efd3bb;font-size:15px;line-height:1.45}.mealx li:first-child{border-top:0}
+.mealx .mt{display:inline-block;min-width:0;margin-right:6px;font-size:12.5px;color:#4a5d66}.mealx .ms{display:block;font-size:13.5px;color:#4a5d66}.mealx .ms b{color:#7a2e10}
+.mealx .tg{display:inline-block;font-size:11.5px;padding:0 7px;border-radius:99px;background:#eef2f6;color:#4a5d66;vertical-align:1px}.mealx .tg.need{background:#fde8e1;color:#9a3412}.mealx .tg.done{background:#dcfce7;color:#166534}.mealx .tg.fx{background:#e0e7ff;color:#3730a3}.mealx .tg.no{background:#eef2f6}
+.mealx a.mealpop{display:block;padding:6px 0 2px;border-top:1px solid #efd3bb;font-size:14px}
+.mealx .kf{margin-right:4px}
+ul.tl .mealx ul{padding:0;margin:4px 0 2px;background:none;box-shadow:none;border-radius:0}ul.tl .mealx li{display:block;padding:7px 0;border-top:1px dashed #efd3bb}ul.tl .mealx li:first-child{border-top:0}
 
 body.locked .built,body.locked main,body.locked .tabbar,body.locked .status{display:none}
 #lock{max-width:340px;margin:16vh auto;padding:0 20px;text-align:center;word-break:keep-all;font-size:18px}
