@@ -280,9 +280,12 @@
       (it.pro ? `<div class="pro"><h4>🎓 전공자의 설명</h4><div class="txt">${segs(it.pro, "p", it.id)}</div><p class="src">근거: ${esc(it.prosrc)}</p></div>` : "");
     nowEl = null; sayOp(store.get("sayop", 82)); document.body.classList.add("saying");
     say.hidden = false; $("#say-b").scrollTop = 0; document.body.style.overflow = "hidden"; history.pushState({ box: 1 }, "");
-    au.src = `audio/${it.id}.mp3`; tick(); play(); mark();
+    // 제목·작가·연도는 건너뛰고 설명(또는 '여기 없을 수 있어요' 안내)부터
+    const st = ((window.TRIP_MARKS || {})[it.id] || []).filter((m) => m[1] !== "p").reduce((a, m) => Math.min(a, m[0]), 1e9); it.start = st < 1e9 ? Math.max(0, st - 0.15) : 0;
+    au.src = `audio/${it.id}.mp3`; if (it.start) au.addEventListener("loadedmetadata", () => { if (item === it && au.currentTime < it.start) au.currentTime = it.start; }, { once: true });
+    tick(); play(); mark();
   }
-  $("#say-p").addEventListener("click", () => { if (au.paused) play(); else au.pause(); });
+  $("#say-p").addEventListener("click", () => { if (au.paused) { if (au.ended && item && item.start) au.currentTime = item.start; play(); } else au.pause(); });
   $("#say-o").addEventListener("input", (e) => { sayOp(e.target.value); store.set("sayop", +e.target.value); });
   $("#say-b").addEventListener("click", (e) => { const x = e.target.closest(".sx"); if (!x || !au.src) return; au.currentTime = +x.dataset.t; if (au.paused) play(); tick(); });
   $("#say-bar").addEventListener("input", (e) => { if (au.duration) au.currentTime = e.target.value / 1000 * au.duration; });
