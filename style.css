@@ -276,7 +276,7 @@ ul.tl .mealx ul{padding:0;margin:4px 0 2px;background:none;box-shadow:none;borde
 #map.far .mk.r.b em{display:block}
 .rpop{display:flex;gap:9px;align-items:flex-start}.rpop img{flex:0 0 84px;width:84px;height:63px;object-fit:cover;border-radius:8px}.rpop>div{min-width:0}.rpop .mbtn{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:8px;background:#1f3f77;color:#fff;text-decoration:none}
 /* 2026-12-25: 새 버전 알림은 위쪽에 */
-.update:not([hidden]){top:calc(10px + env(safe-area-inset-top,0px));bottom:auto}
+.update:not([hidden]){top:calc(72px + env(safe-area-inset-top,0px));bottom:auto}
 /* 가이드 창: 투명도 슬라이더 · 문장 누르면 그 자리부터 · 그림 아이콘 */
 #say{--sa:.82;background:rgba(0,0,0,calc(var(--sa) * .25))}
 #say .panel{background:rgba(255,255,255,var(--sa));-webkit-backdrop-filter:blur(calc(var(--sa) * 8px));backdrop-filter:blur(calc(var(--sa) * 8px))}
