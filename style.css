@@ -260,6 +260,15 @@ a.mealpop{font-weight:700;white-space:nowrap}
 .mealx a.mealpop{display:block;padding:6px 0 2px;border-top:1px solid #efd3bb;font-size:14px}
 .mealx .kf{margin-right:4px}
 ul.tl .mealx ul{padding:0;margin:4px 0 2px;background:none;box-shadow:none;border-radius:0}ul.tl .mealx li{display:block;padding:7px 0;border-top:1px dashed #efd3bb}ul.tl .mealx li:first-child{border-top:0}
+#mv{position:fixed;inset:0;z-index:108;background:#eef2f6;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}#mv[hidden]{display:none}#mv-f{flex:1;width:100%;border:0;background:#eef2f6}
+.tabbar{overflow-x:auto;scrollbar-width:none}.tabbar::-webkit-scrollbar{display:none}.tabbar button{min-width:42px}
+.mealx a.rest{font-weight:700;color:#1f4f9a;text-decoration:none}
+#v-dine .vh{margin:14px 4px 2px;font-size:20px}#v-dine .vsub{margin:0 4px 8px;color:var(--muted);font-size:13.5px}
+.dg{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:10px 14px 6px;margin:12px 0}.dg h3{margin:0 0 4px;font-size:16px;color:#a85a06}.dg h3 span{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+.dg ul{list-style:none;margin:0;padding:0}.dg li{padding:9px 0;border-top:1px dashed #e6d2bf;line-height:1.45}.dg li:first-child{border-top:0}
+.dg .dn{font-size:16px;font-weight:700}.dg a.rest{color:#1f4f9a;text-decoration:none}.dg .dt{font-size:12.5px;color:var(--muted);margin-right:6px}
+.dg .dm{display:block;font-size:14px}.dg .dm b{color:#7a2e10}.dg .dm small{color:var(--muted)}.dg .dh{display:block;font-size:13px;color:#4a5d66;margin-top:2px}
+.dg .tg{display:inline-block;font-size:11.5px;padding:0 7px;border-radius:99px;background:#eef2f6;color:#4a5d66;vertical-align:1px;margin-left:4px}.dg .tg.need{background:#fde8e1;color:#9a3412}.dg .tg.done{background:#dcfce7;color:#166534}.dg .tg.fx{background:#e0e7ff;color:#3730a3}.dg .kf{margin-right:4px}
 
 body.locked .built,body.locked main,body.locked .tabbar,body.locked .status{display:none}
 #lock{max-width:340px;margin:16vh auto;padding:0 20px;text-align:center;word-break:keep-all;font-size:18px}

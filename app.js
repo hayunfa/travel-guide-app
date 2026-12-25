@@ -8,7 +8,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   // ---------------- 탭 전환 ----------------
-  const views = ["days", "map", "guide", "talk", "tix", "cash", "fx", "sos"];
+  const views = ["days", "dine", "map", "guide", "talk", "tix", "cash", "fx", "sos"];
   function show(v) {
     views.forEach((x) => { $("#v-" + x).hidden = x !== v; });
     document.querySelectorAll(".tabbar button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
@@ -60,7 +60,7 @@
     if ($("#toguide")) $("#toguide").addEventListener("click", () => { store.set("gday", d.id); renderGuide(); show("guide"); });
   }
   // ---------------- 사진 크게 보기(팝업) ----------------
-  const box = $("#box"), tk = $("#tk"), pv = $("#pv"), ml = $("#ml");
+  const box = $("#box"), tk = $("#tk"), pv = $("#pv"), ml = $("#ml"), mv = $("#mv");
   // ---------------- 전체 일정표: 암호화된 plan/plan.bin 을 풀어 앱 안에서 보여 준다 (오프라인 저장 때 함께 저장됨) ----------------
   let planURL = "";
   const PLAN = window.TRIP_PLAN, pbtn = $("#planbtn");
@@ -81,6 +81,41 @@
     finally { pbtn.disabled = false; pbtn.innerHTML = t0; }
   });
   $("#pv-x").addEventListener("click", () => closePop());
+  // ---------------- 식당 페이지: menu/*.bin 을 풀어 앱 안에서 보여 준다 (오프라인 저장 때 함께 저장됨) ----------------
+  const MENU = window.TRIP_MENU || {}, menuURL = {};
+  async function openMenu(k) {
+    const M = MENU[k]; if (!M) return alert("이 식당은 따로 페이지가 없어요.");
+    try {
+      if (!menuURL[k]) {
+        const r = await fetch(M.f); if (!r.ok) throw 0;
+        const b = new Uint8Array(await r.arrayBuffer());
+        const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, window.TRIP_KEY, b.slice(12));
+        menuURL[k] = URL.createObjectURL(new Blob([pt], { type: "text/html" }));
+      }
+      $("#mv-t").textContent = "🍽 " + M.n; setMv(menuURL[k]);
+      const wasOpen = !pv.hidden || !ml.hidden; mv.hidden = false; document.body.style.overflow = "hidden";
+      history.pushState({ box: 1, mv: 1 }, "");
+    } catch (e) { alert(navigator.onLine ? "식당 페이지를 열지 못했어요. 잠시 뒤 다시 눌러 주세요." : "이 휴대폰에 아직 저장되지 않았어요. 와이파이에서 위쪽 ‘오프라인 저장’을 먼저 눌러 주세요."); }
+  }
+  // 주소를 바꾸면 브라우저 '뒤로' 기록이 쌓이므로, 매번 새 틀을 만들어 넣는다
+  function setMv(u) { const o = $("#mv-f"), f = document.createElement("iframe"); f.id = "mv-f"; f.title = "식당 페이지"; if (u) f.src = u; o.replaceWith(f); }
+  let skipPop = false;
+  function closeMenu() { if (mv.hidden) return; mv.hidden = true; setMv(""); if (pv.hidden && ml.hidden) document.body.style.overflow = ""; if (history.state && history.state.mv) { skipPop = true; history.back(); } }
+  $("#mv-x").addEventListener("click", closeMenu);
+  window.addEventListener("message", (e) => { if (e.data && e.data.menu) openMenu(e.data.menu); else if (e.data === "menu-close") closeMenu(); });
+  // 식당 탭
+  const DINE = window.TRIP_DINE || [];
+  function renderDine() {
+    const days = [...new Set(DINE.map((g) => g.g.split(" ")[0]))], cur = store.get("dday", days[0]);
+    $("#dinetabs").innerHTML = days.map((d) => `<button data-d="${esc(d)}" class="${d === cur ? "on" : ""}">${esc(d)}</button>`).join("");
+    $("#dinetabs").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { store.set("dday", b.dataset.d); renderDine(); }));
+    $("#dine").innerHTML = DINE.filter((g) => g.g.split(" ")[0] === cur).map((g) => `<div class="dg"><h3>${esc(g.g)}<span>${esc(g.s)}</span></h3><ul>` + g.r.map((r) =>
+      `<li><span class="dt">${esc(r.t)}</span><span class="dn">${r.kf ? '<i class="kf"></i>' : ""}${r.k && MENU[r.k] ? `<a href="#" class="rest" data-s="${esc(r.k)}">${esc(r.n)} ›</a>` : esc(r.n)}</span>${r.tg.map(([c, t]) => `<span class="${esc(c)}">${esc(t)}</span>`).join("")}` +
+      `<span class="dm">${esc(r.m)} · <b>${esc(r.c)}</b>${r.cs ? ` <small>${esc(r.cs)}</small>` : ""}</span><span class="dh">${esc(r.h)}</span></li>`).join("") + `</ul></div>`).join("");
+    const on = $("#dinetabs .on"); if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
+  }
+  renderDine();
+  document.addEventListener("click", (e) => { const a = e.target.closest("a.rest"); if (a) { e.preventDefault(); openMenu(a.dataset.s); } });
   function openPhoto(src, cap) {
     const im = $("#box-img"); im.classList.remove("zoom"); im.src = src; im.alt = cap;
     $("#box-cap").innerHTML = esc(cap);
@@ -88,9 +123,9 @@
     history.pushState({ box: 1 }, "");            // 휴대폰 '뒤로' 버튼으로도 닫히게
   }
   // 팝업 공통: 닫기 단추·바깥 누르기·Esc·휴대폰 '뒤로' 모두 같은 길로 닫힌다
-  function hideAll() { ml.hidden = true; pv.hidden = true; box.hidden = true; say.hidden = true; big.hidden = true; tk.hidden = true; awake(false); document.body.style.overflow = ""; stopSay(); }
-  function closePop() { if (ml.hidden && pv.hidden && box.hidden && say.hidden && big.hidden && tk.hidden) return; hideAll(); if (history.state && history.state.box) history.back(); }
-  window.addEventListener("popstate", hideAll);
+  function hideAll() { mv.hidden = true; ml.hidden = true; pv.hidden = true; box.hidden = true; say.hidden = true; big.hidden = true; tk.hidden = true; awake(false); document.body.style.overflow = ""; stopSay(); }
+  function closePop() { if (mv.hidden && ml.hidden && pv.hidden && box.hidden && say.hidden && big.hidden && tk.hidden) return; hideAll(); if (history.state && history.state.box) history.back(); }
+  window.addEventListener("popstate", () => { if (skipPop) { skipPop = false; return; } if (!mv.hidden && (!pv.hidden || !ml.hidden)) { mv.hidden = true; setMv(""); return; } hideAll(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePop(); });
   box.addEventListener("click", (e) => { if (e.target.id === "box-img") e.target.classList.toggle("zoom"); else if (!e.target.closest("#box-cap")) closePop(); });
   document.addEventListener("click", (e) => {
