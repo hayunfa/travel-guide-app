@@ -252,20 +252,39 @@
   const say = $("#say"), au = new Audio(), G = window.TRIP_GUIDE || [];
   au.preservesPitch = au.webkitPreservesPitch = au.mozPreservesPitch = true;
   const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
-  const mark = () => { $("#say-p").textContent = au.error ? "⚠ 소리 없음" : au.ended ? "▶ 다시 듣기" : au.paused ? "▶ 듣기" : "⏸ 멈춤"; };
-  const tick = () => { const d = au.duration || (item && item.sec) || 0; $("#say-bar").value = d ? au.currentTime / d * 1000 : 0; $("#say-time").textContent = d ? `${mmss(au.currentTime)} / ${mmss(d)}` : ""; };
+  // 아이콘은 그림(SVG)으로: 글자 ⏸ 는 휴대폰에서 노란 바탕 이모지로 보임
+  const IC = { play: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>', pause: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>' };
+  const mark = () => { $("#say-p").innerHTML = au.error ? "⚠ 소리 없음" : au.ended ? IC.play + " 다시 듣기" : au.paused ? IC.play + " 듣기" : IC.pause + " 멈춤"; };
+  let nowEl = null;
+  const tick = () => {
+    const d = au.duration || (item && item.sec) || 0; $("#say-bar").value = d ? au.currentTime / d * 1000 : 0; $("#say-time").textContent = d ? `${mmss(au.currentTime)} / ${mmss(d)}` : "";
+    let cur = null; $("#say-b").querySelectorAll(".sx").forEach((x) => { if (+x.dataset.t <= au.currentTime + 0.05) cur = x; });   // 지금 읽는 문장 표시
+    if (cur !== nowEl) { if (nowEl) nowEl.classList.remove("now"); nowEl = cur; if (cur) cur.classList.add("now"); }
+  };
+  // 글을 문장 단위로 나눠 시각을 붙임 (누르면 그 문장부터 듣기)
+  const segs = (txt, f, id) => {
+    const M = ((window.TRIP_MARKS || {})[id] || []).filter((m) => m[1] === f); if (!M.length) return esc(txt);
+    let h = M[0][2] > 0 ? esc(txt.slice(0, M[0][2])) : "";
+    M.forEach((m, i) => { h += `<span class="sx" data-t="${m[0]}">${esc(txt.slice(m[2], i + 1 < M.length ? M[i + 1][2] : txt.length))}</span>`; });
+    return h;
+  };
+  // 창 투명도 (작품 사진을 보면서 듣기)
+  const sayOp = (v) => { v = Math.max(12, Math.min(95, +v || 82)); $("#say-o").value = v; say.style.setProperty("--sa", v / 100); };
   ["play", "pause", "ended", "error"].forEach((n) => au.addEventListener(n, mark));
   ["timeupdate", "loadedmetadata"].forEach((n) => au.addEventListener(n, tick));
   const play = () => { au.playbackRate = au.defaultPlaybackRate = speed; au.play().catch(mark); };
-  function stopSay() { if (!au.paused) au.pause(); item = null; }
+  function stopSay() { if (!au.paused) au.pause(); item = null; document.body.classList.remove("saying"); }
   function openSay(it) {
     pa.pause(); lit(""); item = it; $("#say-t").textContent = it.title; $("#say-s").textContent = it.sub;
-    $("#say-b").innerHTML = (it.away ? `<p class="awaybox">⚠ ${esc(it.away)}</p>` : "") + (it.room ? `<p class="roomline">📍 ${esc(it.room)}</p>` : "") + `<div class="txt">${esc(it.text)}</div><p class="src">근거: ${esc(it.src)}</p>` +
-      (it.pro ? `<div class="pro"><h4>🎓 전공자의 설명</h4><div class="txt">${esc(it.pro)}</div><p class="src">근거: ${esc(it.prosrc)}</p></div>` : "");
+    $("#say-b").innerHTML = (it.away ? `<p class="awaybox">⚠ ${esc(it.away)}</p>` : "") + (it.room ? `<p class="roomline">📍 ${esc(it.room)}</p>` : "") + `<div class="txt">${segs(it.text, "t", it.id)}</div><p class="src">근거: ${esc(it.src)}</p>` +
+      (it.pro ? `<div class="pro"><h4>🎓 전공자의 설명</h4><div class="txt">${segs(it.pro, "p", it.id)}</div><p class="src">근거: ${esc(it.prosrc)}</p></div>` : "");
+    nowEl = null; sayOp(store.get("sayop", 82)); document.body.classList.add("saying");
     say.hidden = false; $("#say-b").scrollTop = 0; document.body.style.overflow = "hidden"; history.pushState({ box: 1 }, "");
     au.src = `audio/${it.id}.mp3`; tick(); play(); mark();
   }
   $("#say-p").addEventListener("click", () => { if (au.paused) play(); else au.pause(); });
+  $("#say-o").addEventListener("input", (e) => { sayOp(e.target.value); store.set("sayop", +e.target.value); });
+  $("#say-b").addEventListener("click", (e) => { const x = e.target.closest(".sx"); if (!x || !au.src) return; au.currentTime = +x.dataset.t; if (au.paused) play(); tick(); });
   $("#say-bar").addEventListener("input", (e) => { if (au.duration) au.currentTime = e.target.value / 1000 * au.duration; });
   say.addEventListener("click", (e) => { if (e.target === say || e.target.closest("#say-x")) closePop(); });
   function renderSpeeds() {

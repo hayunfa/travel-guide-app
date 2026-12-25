@@ -275,6 +275,17 @@ ul.tl .mealx ul{padding:0;margin:4px 0 2px;background:none;box-shadow:none;borde
 .mk.r span{min-width:21px;height:21px;border-radius:6px;font-size:11px;padding:0 3px}.mk.r em{font-weight:400;font-size:11px;color:#3a2a10}.mk.r.b em{font-weight:700;font-size:12px}
 #map.far .mk.r.b em{display:block}
 .rpop{display:flex;gap:9px;align-items:flex-start}.rpop img{flex:0 0 84px;width:84px;height:63px;object-fit:cover;border-radius:8px}.rpop>div{min-width:0}.rpop .mbtn{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:8px;background:#1f3f77;color:#fff;text-decoration:none}
+/* 2026-12-25: 새 버전 알림은 위쪽에 */
+.update:not([hidden]){top:calc(10px + env(safe-area-inset-top,0px));bottom:auto}
+/* 가이드 창: 투명도 슬라이더 · 문장 누르면 그 자리부터 · 그림 아이콘 */
+#say{--sa:.82;background:rgba(0,0,0,calc(var(--sa) * .25))}
+#say .panel{background:rgba(255,255,255,var(--sa));-webkit-backdrop-filter:blur(calc(var(--sa) * 8px));backdrop-filter:blur(calc(var(--sa) * 8px))}
+#say .panel .txt,#say .panel h3,#say .panel p{text-shadow:0 0 2px #fff,0 0 6px #fffc}
+.sayop{display:flex;align-items:center;gap:4px;flex:0 1 120px;min-width:84px;margin-top:6px;color:#4a5d66;font-size:15px}.sayop input{flex:1;min-width:0;accent-color:#1f3f77}
+.sayhead>div:first-child{flex:1;min-width:0}
+body.saying .shot .hear{display:none}
+#say .sx{cursor:pointer;border-radius:4px;transition:background .2s}#say .sx:hover{background:#1f3f7714}#say .sx.now{background:#ffe9a8b3}
+#say-p{display:inline-flex;align-items:center;justify-content:center;gap:6px}#say-p .ic{width:15px;height:15px;fill:currentColor;flex:none}
 
 body.locked .built,body.locked main,body.locked .tabbar,body.locked .status{display:none}
 #lock{max-width:340px;margin:16vh auto;padding:0 20px;text-align:center;word-break:keep-all;font-size:18px}
