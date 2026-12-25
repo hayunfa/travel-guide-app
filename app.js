@@ -354,11 +354,37 @@
     const p = tkc.p[tki], im = $("#tk-i"); im.classList.remove("zoom"); im.src = p.full;
     $("#tk-p").innerHTML = tkc.p.length > 1 ? tkc.p.map((x, i) => `<button data-i="${i}" class="${i === tki ? "on" : ""}">${esc(x.n)}</button>`).join("") : "";
   }
+  // 티켓 보기 전 질문 (배포판만). 맞히면 30분 동안 다시 묻지 않음
+  const TKOK = "it27.tkok", TKMIN = 30;
+  function tkGate() {
+    const W = (window.TRIP_ENC || {}).w; if (!W || !W.length || !window.TRIP_CHECK) return Promise.resolve(true);
+    let last = 0; try { last = +localStorage.getItem(TKOK) || 0; } catch (e) {}
+    if (Date.now() - last < TKMIN * 60000) return Promise.resolve(true);
+    return new Promise((done) => {
+      let qi = Math.floor(Math.random() * W.length); const g = document.createElement("div"); g.id = "tkg";
+      g.innerHTML = `<form><p>🔒 티켓을 보려면 정답을 넣어 주세요</p><b class="q"></b><input autocapitalize="none" autocomplete="off" spellcheck="false" aria-label="정답"><button class="mainbtn">보기</button><i class="er"></i><div class="row"><button type="button" data-n>다른 질문</button><button type="button" data-c>취소</button></div><small>맞히면 ${TKMIN}분 동안은 다시 묻지 않아요</small></form>`;
+      document.body.appendChild(g); const fm = g.querySelector("form"), inp = g.querySelector("input"), er = g.querySelector(".er"), go = g.querySelector(".mainbtn");
+      const show = () => { g.querySelector(".q").textContent = W[qi].q; inp.value = ""; er.textContent = ""; setTimeout(() => inp.focus(), 50); };
+      const end = (ok) => { g.remove(); done(ok); };
+      g.querySelector("[data-n]").onclick = () => { if (W.length > 1) { qi = (qi + 1 + Math.floor(Math.random() * (W.length - 1))) % W.length; show(); } };
+      g.querySelector("[data-c]").onclick = () => end(false);
+      fm.onsubmit = async (e) => {
+        e.preventDefault(); if (go.disabled) return; go.disabled = true; go.textContent = "확인 중…";
+        if (await window.TRIP_CHECK(qi, inp.value)) { try { localStorage.setItem(TKOK, String(Date.now())); } catch (x) {} end(true); }
+        else { er.textContent = "정답이 아니에요. 다시 입력해 주세요."; go.disabled = false; go.textContent = "보기"; inp.select(); }
+      };
+      show();
+    });
+  }
   function initTix() {
     document.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-tk]"); if (!b) return; tkc = tixAll()[+b.dataset.tk]; tki = 0;
-      $("#tk-t").textContent = tkc.t; $("#tk-m").textContent = tkc.m || ""; drawTk(); tk.hidden = false; document.body.style.overflow = "hidden"; history.pushState({ box: 1 }, ""); awake(true);
+      const b = e.target.closest("[data-tk]"); if (!b) return; const t = tixAll()[+b.dataset.tk];
+      tkGate().then((ok) => { if (ok) tkOpen(t); });
     });
+    function tkOpen(t) {
+      tkc = t; tki = 0;
+      $("#tk-t").textContent = tkc.t; $("#tk-m").textContent = tkc.m || ""; drawTk(); tk.hidden = false; document.body.style.overflow = "hidden"; history.pushState({ box: 1 }, ""); awake(true);
+    }
     $("#tk-p").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { tki = +b.dataset.i; drawTk(); } });
     $("#tk-x").addEventListener("click", () => closePop()); $("#tk-i").addEventListener("click", (e) => e.target.classList.toggle("zoom"));
     $("#tix").addEventListener("click", async (e) => {
