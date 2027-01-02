@@ -201,6 +201,8 @@
   // ---------------- 지도 (한글 이름 · 세 도시는 앱에 저장된 지도) ----------------
   let map, marks = [], me;
   const PL = window.TRIP_PLACES || {};
+  // 지도 번호: 호텔은 🏨, 나머지는 1부터 (일정표 글의 ①②… 번호와 같게)
+  Object.values(PL).forEach((D) => D.versions.forEach((v) => { let k = 0; v.points.forEach((p) => { p.dn = p.type === "hotel" ? "🏨" : /^\d+$/.test(p.n) ? String(++k) : p.n; }); }));
   const LOCAL = new Set(window.TRIP_TILES || []);
   let remote = null;
   async function tile(z, x, y, signal) {
@@ -287,13 +289,13 @@
       $("#mapregs").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { cur = b.dataset.r || null; drawRegs(); fit(V.points.filter((p) => !cur || p.r === cur)); }));
     };
     drawRegs();
-    $("#maplist").innerHTML = V.points.map((p, i) => `<li data-i="${i}"><span><span class="num" style="background:${V.color}">${p.n}</span>${p.t ? `<b>${p.t}</b> ` : ""}${esc(p.name)}${photoOf(p.name)}</span><a href="${gdir(p.ll)}" target="_blank" rel="noopener">길찾기 ↗</a></li>`).join("");
+    $("#maplist").innerHTML = V.points.map((p, i) => `<li data-i="${i}"><span><span class="num" style="background:${V.color}">${p.dn}</span>${p.t ? `<b>${p.t}</b> ` : ""}${esc(p.name)}${photoOf(p.name)}</span><a href="${gdir(p.ll)}" target="_blank" rel="noopener">길찾기 ↗</a></li>`).join("");
     if (!map) return;
     marks.forEach((m) => m.remove()); marks = [];
     const by = new Map(); V.points.forEach((p) => { const k = p.ll.join(); by.has(k) ? by.get(k).push(p) : by.set(k, [p]); });   // 같은 곳을 여러 번 들르면 번호를 합침
     by.forEach((ps) => {
       const p = ps[0], el = document.createElement("div"); el.className = "mk";
-      el.innerHTML = `<span style="background:${V.color}">${ps.map((x) => x.n).join("·")}</span><em>${esc(p.name.replace(/ \(.*$/, ""))}</em>`;
+      el.innerHTML = `<span style="background:${V.color}">${[...new Set(ps.map((x) => x.dn))].join("·")}</span><em>${esc(p.name.replace(/ \(.*$/, ""))}</em>`;
       const ph = pphOf(p.name), pop = new maplibregl.Popup({ offset: 16, maxWidth: "264px" }).setHTML(`<div class="rpop">${ph}<div><b>${esc(p.name)}</b>${ps.map((x) => `<br>${x.t} ${esc(x.d)}`).join("")}<br>${photoOf(p.name)} <a href="${gdir(p.ll)}" target="_blank" rel="noopener">길찾기</a></div></div>`);
       marks.push(new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat([p.ll[1], p.ll[0]]).setPopup(pop).addTo(map));
     });
