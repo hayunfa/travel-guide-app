@@ -327,6 +327,9 @@ html,body{overscroll-behavior-x:none}
 .fxh{margin:0 0 8px;font-size:16px;color:#1f3f77}#fxcard{margin-bottom:14px}#fxcard input{font-size:26px;padding:7px 12px}
 #ml.fx .sayhead p{display:none}#ml.fx #fxcard{margin:6px 0 0;box-shadow:none}.fxbtn{display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #c9d6e6;border-radius:99px;background:#fff;color:#1f3f77;font:inherit;font-size:15px;font-weight:700;cursor:pointer}.fxbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 
+/* 지도: 일정(빡빡·널널) 버튼과 도시 버튼을 한 줄에 */
+.maprow{display:flex;align-items:center;gap:7px;margin:10px 0;overflow-x:auto;scrollbar-width:none}.maprow::-webkit-scrollbar{display:none}.maprow .seg{margin:0;flex-wrap:nowrap;flex:0 0 auto}.maprow .seg button{white-space:nowrap;padding:5px 9px}.maprow .seg.small button{padding:4px 8px}#mapvers:not(:empty)+#mapregs:not(:empty){padding-left:7px;border-left:1px solid #0002}
+
 body.locked .built,body.locked main,body.locked .tabbar,body.locked .status{display:none}
 #lock{max-width:340px;margin:16vh auto;padding:0 20px;text-align:center;word-break:keep-all;font-size:18px}
 #lock[hidden]{display:none}

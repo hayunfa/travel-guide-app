@@ -279,7 +279,7 @@
     renderDayTabs($("#maptabs"), id, renderMapDay, DAYS.filter((d) => PL[d.id]));
     const P = PL[id], key = (P.opt ? "mapopt." : "ver.") + id; let vi = store.get(key, 0); if (!P.versions[vi]) vi = 0;
     const V = P.versions[vi];
-    $("#mapvers").innerHTML = P.versions.length > 1 ? P.versions.map((v, i) => `<button data-i="${i}" class="${i === vi ? "on" : ""}">${esc(v.label)}</button>`).join("") : "";
+    $("#mapvers").innerHTML = P.versions.length > 1 ? P.versions.map((v, i) => `<button data-i="${i}" class="${i === vi ? "on" : ""}" title="${esc(v.label)}">${esc(v.label.replace(/한 일정$/, ""))}</button>`).join("") : "";   // 도시 버튼과 한 줄에 들어가게 짧게 (🔥 빡빡 · 🌿 널널)
     $("#mapvers").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { store.set(key, +b.dataset.i); renderMapDay(id); if (!P.opt && store.get("day") === id) renderDay(id); }));
     // 구역 버튼 (하루에 두 도시를 다니는 날)
     const regs = [...new Set(V.points.map((p) => p.r))], cnt = (r) => V.points.filter((p) => p.r === r).length;
